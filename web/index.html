@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriAI-Reasoner · 基于混合启发式搜索与特征校准的知识图谱多跳推理系统</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">KG·RAG</div>
+      <div>
+        <h1>AgriAI-Reasoner 知识图谱多跳推理与幻觉抑制工作台</h1>
+        <p class="subtitle">A* + UCT-MCTS 混合路径搜索 · 遗传算法参数进化 · 小样本特征分布校准 · 对比式检索增强</p>
+      </div>
+    </div>
+    <nav class="tabs" id="main-tabs">
+      <button class="tab-btn active" data-tab="workbench">多跳推理工作台</button>
+      <button class="tab-btn" data-tab="ga">遗传算法进化</button>
+      <button class="tab-btn" data-tab="benchmark">消融对比评测</button>
+    </nav>
+    <div class="status-pills" id="status-pills">
+      <span class="pill" id="stat-entities">实体: --</span>
+      <span class="pill" id="stat-edges">关系边: --</span>
+      <span class="pill pill-accent" id="stat-tail">长尾实体: --</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: REASONING & KG WORKBENCH -->
+    <section id="tab-workbench" class="tab-panel active">
+      <div class="workbench-grid">
+        <!-- Left Control Column -->
+        <aside class="card control-card">
+          <div class="card-header">
+            <h2>1. 推理问题与模式配置</h2>
+            <span class="badge">AgriAI-KG</span>
+          </div>
+
+          <label class="field-label" for="question-input">输入多跳农情推理问题</label>
+          <textarea id="question-input" rows="3" placeholder="例如：德庆贡柑易感黄龙病，采用高光谱与空谱ViT识别小样本罕见病株时，通过哪个模块缓解特征分布偏移？"></textarea>
+
+          <div class="row-2">
+            <div>
+              <label class="field-label" for="mode-select">推理框架模式</label>
+              <select id="mode-select">
+                <option value="full" selected>Full Framework (A*+MCTS+GA+Cal+对比RAG)</option>
+                <option value="hybrid_cal">Hybrid A*+MCTS + 小样本特征校准</option>
+                <option value="hybrid">Hybrid A*+MCTS (无校准/无对比抑制)</option>
+                <option value="mcts">MCTS Only (UCT蒙特卡洛树搜索)</option>
+                <option value="astar">A* Only (经典启发式搜索)</option>
+                <option value="bfs">BFS Baseline (无启发广度优先)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="target-type-select">目标实体类型</label>
+              <select id="target-type-select">
+                <option value="">自动语义推断</option>
+                <option value="Treatment">Treatment (精准防控措施)</option>
+                <option value="AIModel">AIModel (AI识别/优化模型)</option>
+                <option value="Deployment">Deployment (端侧/云边平台)</option>
+                <option value="Sensor">Sensor (感知传感设备)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button id="btn-run" class="btn btn-primary">执行多跳推理</button>
+            <button id="btn-compare" class="btn btn-secondary">六算法同题对比</button>
+          </div>
+
+          <div class="divider"></div>
+          <div class="field-label">精选实验与幻觉拦截案例（点击即测）</div>
+          <div id="preset-list" class="preset-list"></div>
+        </aside>
+
+        <!-- Center Graph Canvas -->
+        <section class="card graph-card">
+          <div class="card-header">
+            <h2>2. 实时多跳推理子图与路径高亮</h2>
+            <div class="legend" id="graph-legend">
+              <span class="leg"><i style="background:#0d9488"></i>作物</span>
+              <span class="leg"><i style="background:#e11d48"></i>病虫害</span>
+              <span class="leg"><i style="background:#d97706"></i>表型/环境</span>
+              <span class="leg"><i style="background:#2563eb"></i>传感器</span>
+              <span class="leg"><i style="background:#7c3aed"></i>AI模型</span>
+              <span class="leg"><i style="background:#059669"></i>防控措施</span>
+              <span class="leg"><i style="background:#334155"></i>部署平台</span>
+            </div>
+          </div>
+          <div class="graph-stage">
+            <svg id="kg-svg" viewBox="0 0 820 460" preserveAspectRatio="xMidYMid meet"></svg>
+          </div>
+          <div class="graph-footer" id="graph-footer">
+            实线发光路径表示已通过对比检索验证的正向证据链；红色虚线表示检测到的领域知识冲突或噪声干扰边；虚线外圈节点表示小样本长尾实体。
+          </div>
+
+          <!-- 6-Algorithm Side-by-Side Comparison Drawer -->
+          <div id="compare-box" class="compare-box hidden">
+            <div class="compare-title">同题六算法实时对比结果</div>
+            <div class="table-wrap">
+              <table class="mini-table" id="compare-table">
+                <thead>
+                  <tr>
+                    <th>算法变体</th>
+                    <th>输出状态</th>
+                    <th>预测实体</th>
+                    <th>跳数</th>
+                    <th>对比置信度</th>
+                    <th>耗时</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Result & Diagnostics Column -->
+        <aside class="card result-card">
+          <div class="card-header">
+            <h2>3. 证据核验与幻觉抑制诊断</h2>
+            <span class="mono-tag" id="latency-tag">-- ms</span>
+          </div>
+
+          <div id="verdict-banner" class="verdict-banner neutral">
+            <div class="verdict-kicker">等待执行</div>
+            <div class="verdict-main">请选择预设案例或输入问题</div>
+          </div>
+
+          <div class="metric-strip">
+            <div class="m-box">
+              <span class="m-label">对比检索支持度</span>
+              <strong id="m-contrastive">--</strong>
+            </div>
+            <div class="m-box">
+              <span class="m-label">幻觉风险评分</span>
+              <strong id="m-risk">--</strong>
+            </div>
+            <div class="m-box">
+              <span class="m-label">搜索范式</span>
+              <strong id="m-algo">--</strong>
+            </div>
+          </div>
+
+          <div class="sub-block">
+            <h3>证据忠实推理说明</h3>
+            <p id="explanation-text" class="explanation-text">点击“执行多跳推理”后，此处将输出严格受控于正向证据链的推理结论或冲突拒答说明。</p>
+          </div>
+
+          <div class="sub-block">
+            <h3>多跳推理证据链</h3>
+            <div id="evidence-chain" class="evidence-chain"></div>
+          </div>
+
+          <div class="sub-block">
+            <h3>小样本特征分布校准增益（长尾实体）</h3>
+            <div id="calibration-box" class="calibration-box">
+              <span class="muted">当路径涉及长尾实体时，展示校准前后的语义余弦对齐增益。</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: GA OPTIMIZATION -->
+    <section id="tab-ga" class="tab-panel">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <h2>遗传算法（GA）多目标联合进化曲线</h2>
+            <button id="btn-run-ga" class="btn btn-primary btn-sm">实时重跑 GA 进化（15代）</button>
+          </div>
+          <p class="card-desc">
+            染色体编码 6 维连续超参数向量 θ = [w_sem, w_struct, w_conf, c_puct, λ_cal, τ_abstain]，仅在独立验证集（30 题）上采用锦标赛选择、BLX-α 算术交叉、自适应高斯变异与精英保留策略联合优化。
+          </p>
+          <div class="chart-stage">
+            <svg id="ga-chart-svg" viewBox="0 0 680 340"></svg>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>进化最优超参数与适应度分解</h2>
+            <span class="badge" id="ga-best-fit">Best Fit: --</span>
+          </div>
+          <div id="ga-params-grid" class="params-grid"></div>
+          <div class="divider"></div>
+          <h3 style="margin-bottom:8px;font-size:14px;">进化代际日志（节选）</h3>
+          <div class="table-wrap" style="max-height:220px;overflow-y:auto;">
+            <table class="mini-table" id="ga-log-table">
+              <thead>
+                <tr>
+                  <th>代数</th>
+                  <th>全局最优</th>
+                  <th>当代均值</th>
+                  <th>验证 Hits@1</th>
+                  <th>验证幻觉率</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: BENCHMARK & ABLATION -->
+    <section id="tab-benchmark" class="tab-panel">
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-header">
+          <h2>独立测试集（50 题）六变体完整消融对比实验</h2>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span class="badge" id="bench-meta">Held-out Test Split</span>
+            <button id="btn-run-bench" class="btn btn-primary btn-sm">实时重跑测试集评测</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="bench-table" id="bench-table">
+            <thead>
+              <tr>
+                <th>方法变体</th>
+                <th>Hits@1 (%)</th>
+                <th>Hits@3 (%)</th>
+                <th>Path F1 (%)</th>
+                <th>长尾 Tail Hits@1 (%)</th>
+                <th>幻觉率 (%) ↓</th>
+                <th>拒答 F1 (%)</th>
+                <th>平均耗时 (ms)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <h2>核心指标对比柱状图（准确度 vs 幻觉率）</h2>
+          </div>
+          <div class="chart-stage">
+            <svg id="ablation-chart-svg" viewBox="0 0 640 310"></svg>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h2>小样本长尾噪声敏感性与分布校准增益</h2>
+          </div>
+          <div class="chart-stage">
+            <svg id="sensitivity-chart-svg" viewBox="0 0 640 310"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

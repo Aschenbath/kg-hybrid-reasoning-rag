@@ -1,0 +1,4785 @@
+{
+  "name": "AgriAI-KG v1.0",
+  "description": "Smart Agriculture & Artificial Intelligence Interdisciplinary Knowledge Graph for Multi-Hop Reasoning",
+  "relations": {
+    "susceptible_to": "易感病虫害与胁迫",
+    "aggravated_by": "诱发或加重环境因子",
+    "exhibits": "典型表型与生理症状",
+    "detected_by": "适配监测传感设备",
+    "processed_by": "核心AI识别与推理算法",
+    "recommends": "推荐精准防控与农艺措施",
+    "deployed_on": "目标端侧或云边部署平台",
+    "optimized_by": "优化增强算法模块",
+    "related_variant": "近缘或长尾关联实体",
+    "conflicts_with": "互斥或禁忌防控冲突"
+  },
+  "entities": [
+    {
+      "id": "crop_rice",
+      "name": "水稻",
+      "en_name": "Rice",
+      "etype": "Crop",
+      "description": "华南主粮禾本科作物，需水量大，易受稻瘟病与稻飞虱威胁",
+      "is_tail": false,
+      "cluster": "cereal_crop",
+      "aliases": [
+        "稻谷",
+        "晚稻"
+      ]
+    },
+    {
+      "id": "crop_huahang",
+      "name": "华航丝苗",
+      "en_name": "Huahang Simiao Rice",
+      "etype": "Crop",
+      "description": "华南农业大学培育优质航天育种丝苗米品种",
+      "is_tail": true,
+      "cluster": "cereal_crop",
+      "aliases": [
+        "航天丝苗"
+      ]
+    },
+    {
+      "id": "crop_litchi",
+      "name": "荔枝",
+      "en_name": "Litchi",
+      "etype": "Crop",
+      "description": "华南特色亚热带果树，花果期易受霜疫霉病与蒂蛀虫影响",
+      "is_tail": false,
+      "cluster": "fruit_crop",
+      "aliases": [
+        "岭南荔枝"
+      ]
+    },
+    {
+      "id": "crop_feizixiao",
+      "name": "妃子笑荔枝",
+      "en_name": "Feizixiao Litchi",
+      "etype": "Crop",
+      "description": "早熟优质荔枝主栽品种，对裂果与霜疫霉敏感",
+      "is_tail": true,
+      "cluster": "fruit_crop",
+      "aliases": [
+        "妃子笑"
+      ]
+    },
+    {
+      "id": "crop_nuomici",
+      "name": "糯米糍荔枝",
+      "en_name": "Nuomici Litchi",
+      "etype": "Crop",
+      "description": "晚熟精品荔枝长尾地方品种，座果率波动大且易裂果",
+      "is_tail": true,
+      "cluster": "fruit_crop",
+      "aliases": [
+        "糯米糍"
+      ]
+    },
+    {
+      "id": "crop_citrus",
+      "name": "柑橘",
+      "en_name": "Citrus",
+      "etype": "Crop",
+      "description": "华南大宗常绿果树，重点防控黄龙病与红蜘蛛",
+      "is_tail": false,
+      "cluster": "fruit_crop",
+      "aliases": [
+        "砂糖橘",
+        "沃柑"
+      ]
+    },
+    {
+      "id": "crop_gonggan",
+      "name": "德庆贡柑",
+      "en_name": "Deqing Gonggan",
+      "etype": "Crop",
+      "description": "广东特色地理标志柑橘长尾品种，对黄龙病与炭疽病敏感",
+      "is_tail": true,
+      "cluster": "fruit_crop",
+      "aliases": [
+        "贡柑"
+      ]
+    },
+    {
+      "id": "crop_maize",
+      "name": "玉米",
+      "en_name": "Maize",
+      "etype": "Crop",
+      "description": "重要粮饲兼用作物，需防范草地贪夜蛾与大斑病",
+      "is_tail": false,
+      "cluster": "cereal_crop",
+      "aliases": [
+        "甜玉米"
+      ]
+    },
+    {
+      "id": "crop_sweetcorn",
+      "name": "华美甜玉米",
+      "en_name": "Huamei Sweet Corn",
+      "etype": "Crop",
+      "description": "华南选育鲜食甜玉米长尾品种，穗期虫害防控要求高",
+      "is_tail": true,
+      "cluster": "cereal_crop",
+      "aliases": [
+        "华美甜"
+      ]
+    },
+    {
+      "id": "crop_soybean",
+      "name": "大豆",
+      "en_name": "Soybean",
+      "etype": "Crop",
+      "description": "蛋白油料作物，常受根腐病、锈病及干旱胁迫影响",
+      "is_tail": false,
+      "cluster": "legume_crop",
+      "aliases": [
+        "黄豆"
+      ]
+    },
+    {
+      "id": "crop_peanut",
+      "name": "花生",
+      "en_name": "Peanut",
+      "etype": "Crop",
+      "description": "南方油料作物，易发生青枯病与叶斑病",
+      "is_tail": false,
+      "cluster": "legume_crop",
+      "aliases": [
+        "落花生"
+      ]
+    },
+    {
+      "id": "crop_sugarcane",
+      "name": "甘蔗",
+      "en_name": "Sugarcane",
+      "etype": "Crop",
+      "description": "华南糖料经济作物，宿根易感黑穗病与螟虫",
+      "is_tail": false,
+      "cluster": "cash_crop",
+      "aliases": [
+        "糖蔗"
+      ]
+    },
+    {
+      "id": "crop_tea",
+      "name": "茶树",
+      "en_name": "Tea Plant",
+      "etype": "Crop",
+      "description": "多年生经济作物，易发茶饼病、茶小绿叶蝉及低温冻害",
+      "is_tail": false,
+      "cluster": "cash_crop",
+      "aliases": [
+        "英德红茶树"
+      ]
+    },
+    {
+      "id": "crop_fenghuang",
+      "name": "凤凰单丛茶",
+      "en_name": "Fenghuang Dancong Tea",
+      "etype": "Crop",
+      "description": "潮州高山特色长尾茶树品种，对茶饼病与微气候变化敏感",
+      "is_tail": true,
+      "cluster": "cash_crop",
+      "aliases": [
+        "单丛茶"
+      ]
+    },
+    {
+      "id": "crop_banana",
+      "name": "香蕉",
+      "en_name": "Banana",
+      "etype": "Crop",
+      "description": "热带亚热带草本果树，枯萎病4号小种威胁极大",
+      "is_tail": false,
+      "cluster": "fruit_crop",
+      "aliases": [
+        "粉蕉"
+      ]
+    },
+    {
+      "id": "crop_tomato",
+      "name": "设施番茄",
+      "en_name": "Greenhouse Tomato",
+      "etype": "Crop",
+      "description": "温室高附加值茄果类蔬菜，易发晚疫病与灰霉病",
+      "is_tail": false,
+      "cluster": "veg_crop",
+      "aliases": [
+        "番茄"
+      ]
+    },
+    {
+      "id": "crop_pepper",
+      "name": "辣椒",
+      "en_name": "Chili Pepper",
+      "etype": "Crop",
+      "description": "茄科蔬菜作物，疫病与炭疽病多发",
+      "is_tail": false,
+      "cluster": "veg_crop",
+      "aliases": [
+        "朝天椒"
+      ]
+    },
+    {
+      "id": "crop_longan",
+      "name": "储良龙眼",
+      "en_name": "Chuliang Longan",
+      "etype": "Crop",
+      "description": "岭南名优长尾果树品种，易受鬼帚病与蝽蟓危害",
+      "is_tail": true,
+      "cluster": "fruit_crop",
+      "aliases": [
+        "龙眼"
+      ]
+    },
+    {
+      "id": "crop_pomelo",
+      "name": "梅州金柚",
+      "en_name": "Meizhou Pomelo",
+      "etype": "Crop",
+      "description": "广东特色柚类长尾品种，重点防控溃疡病与黑斑病",
+      "is_tail": true,
+      "cluster": "fruit_crop",
+      "aliases": [
+        "沙田柚"
+      ]
+    },
+    {
+      "id": "crop_strawberry",
+      "name": "设施草莓",
+      "en_name": "Greenhouse Strawberry",
+      "etype": "Crop",
+      "description": "高价值设施浆果，灰霉病与白粉病监测需求强",
+      "is_tail": false,
+      "cluster": "veg_crop",
+      "aliases": [
+        "草莓"
+      ]
+    },
+    {
+      "id": "dis_blast",
+      "name": "稻瘟病",
+      "en_name": "Rice Blast",
+      "etype": "DiseasePest",
+      "description": "由稻梨孢菌引起的水稻毁灭性真菌病害，分叶瘟与穗颈瘟",
+      "is_tail": false,
+      "cluster": "fungal_dis",
+      "aliases": [
+        "叶瘟",
+        "穗颈瘟"
+      ]
+    },
+    {
+      "id": "dis_blight",
+      "name": "水稻白叶枯病",
+      "en_name": "Bacterial Leaf Blight",
+      "etype": "DiseasePest",
+      "description": "细菌性维管束病害，台风暴雨后高发",
+      "is_tail": false,
+      "cluster": "bacterial_dis",
+      "aliases": [
+        "白叶枯"
+      ]
+    },
+    {
+      "id": "dis_sheath",
+      "name": "稻纹枯病",
+      "en_name": "Rice Sheath Blight",
+      "etype": "DiseasePest",
+      "description": "高温高湿密植条件下水稻叶鞘云纹状真菌病害",
+      "is_tail": false,
+      "cluster": "fungal_dis",
+      "aliases": [
+        "纹枯病"
+      ]
+    },
+    {
+      "id": "dis_bph",
+      "name": "褐飞虱",
+      "en_name": "Brown Planthopper",
+      "etype": "DiseasePest",
+      "description": "迁飞性刺吸式水稻害虫，严重时引起冒穿倒伏",
+      "is_tail": false,
+      "cluster": "pest_insect",
+      "aliases": [
+        "稻飞虱"
+      ]
+    },
+    {
+      "id": "dis_false_smut",
+      "name": "稻曲病",
+      "en_name": "Rice False Smut",
+      "etype": "DiseasePest",
+      "description": "水稻抽穗扬花期长尾真菌病害，形成墨绿色稻曲球",
+      "is_tail": true,
+      "cluster": "fungal_dis",
+      "aliases": [
+        "绿粉病"
+      ]
+    },
+    {
+      "id": "dis_downy",
+      "name": "荔枝霜疫霉病",
+      "en_name": "Litchi Downy Blight",
+      "etype": "DiseasePest",
+      "description": "荔枝花果期毁灭性卵菌病害，连阴雨期爆发迅速",
+      "is_tail": false,
+      "cluster": "fungal_dis",
+      "aliases": [
+        "霜疫霉"
+      ]
+    },
+    {
+      "id": "dis_borer",
+      "name": "荔枝蒂蛀虫",
+      "en_name": "Litchi Fruit Borer",
+      "etype": "DiseasePest",
+      "description": "蛀果型鳞翅目害虫，导致荔枝落果与果蒂虫粪",
+      "is_tail": false,
+      "cluster": "pest_insect",
+      "aliases": [
+        "蒂蛀虫"
+      ]
+    },
+    {
+      "id": "dis_hlb",
+      "name": "柑橘黄龙病",
+      "en_name": "Citrus Huanglongbing",
+      "etype": "DiseasePest",
+      "description": "韧皮部杆菌引起的柑橘毁灭性检疫病害，由木虱传播",
+      "is_tail": false,
+      "cluster": "bacterial_dis",
+      "aliases": [
+        "黄龙病",
+        "HLB"
+      ]
+    },
+    {
+      "id": "dis_canker",
+      "name": "柑橘溃疡病",
+      "en_name": "Citrus Canker",
+      "etype": "DiseasePest",
+      "description": "细菌性病害，叶片果实形成火山口状木栓化病斑",
+      "is_tail": true,
+      "cluster": "bacterial_dis",
+      "aliases": [
+        "溃疡病"
+      ]
+    },
+    {
+      "id": "dis_faw",
+      "name": "草地贪夜蛾",
+      "en_name": "Fall Armyworm",
+      "etype": "DiseasePest",
+      "description": "跨境迁飞性重大农业害虫，幼虫暴食玉米心叶与果穗",
+      "is_tail": false,
+      "cluster": "pest_insect",
+      "aliases": [
+        "夜蛾"
+      ]
+    },
+    {
+      "id": "dis_maize_blight",
+      "name": "玉米大斑病",
+      "en_name": "Northern Corn Leaf Blight",
+      "etype": "DiseasePest",
+      "description": "真菌性叶斑病，形成长梭形青灰色大斑",
+      "is_tail": false,
+      "cluster": "fungal_dis",
+      "aliases": [
+        "大斑病"
+      ]
+    },
+    {
+      "id": "dis_soy_rust",
+      "name": "大豆锈病",
+      "en_name": "Soybean Rust",
+      "etype": "DiseasePest",
+      "description": "长尾气传真菌病害，叶背产生红褐色夏孢子堆",
+      "is_tail": true,
+      "cluster": "fungal_dis",
+      "aliases": [
+        "锈病"
+      ]
+    },
+    {
+      "id": "dis_peanut_wilt",
+      "name": "花生青枯病",
+      "en_name": "Peanut Bacterial Wilt",
+      "etype": "DiseasePest",
+      "description": "土传青枯雷尔氏菌引发的急性萎蔫死亡病害",
+      "is_tail": true,
+      "cluster": "bacterial_dis",
+      "aliases": [
+        "青枯病"
+      ]
+    },
+    {
+      "id": "dis_cane_smut",
+      "name": "甘蔗黑穗病",
+      "en_name": "Sugarcane Smut",
+      "etype": "DiseasePest",
+      "description": "真菌性系统侵染病害，心叶抽出黑色鞭状物",
+      "is_tail": true,
+      "cluster": "fungal_dis",
+      "aliases": [
+        "黑穗病"
+      ]
+    },
+    {
+      "id": "dis_tea_blister",
+      "name": "茶饼病",
+      "en_name": "Tea Blister Blight",
+      "etype": "DiseasePest",
+      "description": "高山高湿雾区长尾真菌病害，嫩叶产生半透明水渍状凸斑",
+      "is_tail": true,
+      "cluster": "fungal_dis",
+      "aliases": [
+        "叶肿病"
+      ]
+    },
+    {
+      "id": "dis_tea_hopper",
+      "name": "茶小绿叶蝉",
+      "en_name": "Tea Green Leafhopper",
+      "etype": "DiseasePest",
+      "description": "刺吸茶树嫩梢汁液导致焦边卷曲",
+      "is_tail": false,
+      "cluster": "pest_insect",
+      "aliases": [
+        "小绿叶蝉"
+      ]
+    },
+    {
+      "id": "dis_panama",
+      "name": "香蕉枯萎病TR4",
+      "en_name": "Banana Fusarium Wilt TR4",
+      "etype": "DiseasePest",
+      "description": "热带4号小种土传真菌病害，维管束褐变坏死",
+      "is_tail": false,
+      "cluster": "fungal_dis",
+      "aliases": [
+        "巴拿马病"
+      ]
+    },
+    {
+      "id": "dis_late_blight",
+      "name": "番茄晚疫病",
+      "en_name": "Tomato Late Blight",
+      "etype": "DiseasePest",
+      "description": "致病疫霉引起的设施番茄急性叶果腐烂病害",
+      "is_tail": false,
+      "cluster": "fungal_dis",
+      "aliases": [
+        "晚疫病"
+      ]
+    },
+    {
+      "id": "dis_gray_mold",
+      "name": "设施灰霉病",
+      "en_name": "Botrytis Gray Mold",
+      "etype": "DiseasePest",
+      "description": "低温高湿设施内高频真菌病害，病部密生灰色霉层",
+      "is_tail": false,
+      "cluster": "fungal_dis",
+      "aliases": [
+        "灰霉病"
+      ]
+    },
+    {
+      "id": "dis_anthracnose",
+      "name": "果蔬炭疽病",
+      "en_name": "Anthracnose",
+      "etype": "DiseasePest",
+      "description": "真菌性病害，果面产生凹陷轮纹状黑褐色病斑",
+      "is_tail": false,
+      "cluster": "fungal_dis",
+      "aliases": [
+        "炭疽病"
+      ]
+    },
+    {
+      "id": "dis_witches_broom",
+      "name": "龙眼鬼帚病",
+      "en_name": "Longan Witches Broom",
+      "etype": "DiseasePest",
+      "description": "病毒性长尾检疫病害，嫩梢丛枝畸形且花穗不结实",
+      "is_tail": true,
+      "cluster": "viral_dis",
+      "aliases": [
+        "鬼帚病"
+      ]
+    },
+    {
+      "id": "dis_powdery",
+      "name": "白粉病",
+      "en_name": "Powdery Mildew",
+      "etype": "DiseasePest",
+      "description": "叶片表面覆盖白色粉状菌丝层，削弱光合作用",
+      "is_tail": false,
+      "cluster": "fungal_dis",
+      "aliases": [
+        "草莓白粉病"
+      ]
+    },
+    {
+      "id": "dis_drought",
+      "name": "重度干旱胁迫",
+      "en_name": "Severe Drought Stress",
+      "etype": "DiseasePest",
+      "description": "土壤含水率持续低于凋萎阈值导致的生理胁迫",
+      "is_tail": false,
+      "cluster": "abiotic_stress",
+      "aliases": [
+        "干旱胁迫"
+      ]
+    },
+    {
+      "id": "dis_cold",
+      "name": "低温冷害胁迫",
+      "en_name": "Chilling Stress",
+      "etype": "DiseasePest",
+      "description": "倒春寒或寒潮引起的热带亚热带作物细胞膜损伤",
+      "is_tail": true,
+      "cluster": "abiotic_stress",
+      "aliases": [
+        "低温冷害"
+      ]
+    },
+    {
+      "id": "dis_salinity",
+      "name": "盐渍化胁迫",
+      "en_name": "Salinity Stress",
+      "etype": "DiseasePest",
+      "description": "沿海农田土壤盐分累积导致的根系渗透压失衡",
+      "is_tail": true,
+      "cluster": "abiotic_stress",
+      "aliases": [
+        "盐碱胁迫"
+      ]
+    },
+    {
+      "id": "dis_citrus_mite",
+      "name": "柑橘红蜘蛛",
+      "en_name": "Citrus Red Mite",
+      "etype": "DiseasePest",
+      "description": "叶螨类微小害虫，导致柑橘叶片失绿灰白化",
+      "is_tail": false,
+      "cluster": "pest_insect",
+      "aliases": [
+        "红蜘蛛"
+      ]
+    },
+    {
+      "id": "sym_spindle_spot",
+      "name": "叶片梭形灰白病斑",
+      "en_name": "Spindle-shaped Leaf Lesions",
+      "etype": "Symptom",
+      "description": "叶片表面出现边缘褐色、中央灰白色的典型梭形斑块",
+      "is_tail": false,
+      "cluster": "leaf_sym",
+      "aliases": [
+        "梭形斑"
+      ]
+    },
+    {
+      "id": "sym_neck_rot",
+      "name": "穗颈发黑折断白穗",
+      "en_name": "Panicle Neck Blackening",
+      "etype": "Symptom",
+      "description": "水稻抽穗期穗颈部褐变坏死并引发空秕白穗",
+      "is_tail": false,
+      "cluster": "stem_sym",
+      "aliases": [
+        "穗颈发黑"
+      ]
+    },
+    {
+      "id": "sym_edge_blight",
+      "name": "叶缘波纹状黄化焦枯",
+      "en_name": "Leaf Margin Wavy Blight",
+      "etype": "Symptom",
+      "description": "从叶尖叶缘向内扩展的波纹状黄白色条斑并溢菌脓",
+      "is_tail": false,
+      "cluster": "leaf_sym",
+      "aliases": [
+        "叶缘焦枯"
+      ]
+    },
+    {
+      "id": "sym_cloud_sheath",
+      "name": "叶鞘云纹状水渍斑",
+      "en_name": "Cloud-like Sheath Lesions",
+      "etype": "Symptom",
+      "description": "近水面叶鞘出现暗绿色水渍状云纹病斑与菌核",
+      "is_tail": false,
+      "cluster": "stem_sym",
+      "aliases": [
+        "云纹斑"
+      ]
+    },
+    {
+      "id": "sym_hopperburn",
+      "name": "稻丛基部褐斑冒穿倒伏",
+      "en_name": "Hopperburn Lodging",
+      "etype": "Symptom",
+      "description": "稻株基部聚集若虫吸汁导致成片枯黄倒伏",
+      "is_tail": false,
+      "cluster": "stem_sym",
+      "aliases": [
+        "冒穿倒伏"
+      ]
+    },
+    {
+      "id": "sym_smut_ball",
+      "name": "谷粒膨大墨绿菌球",
+      "en_name": "Dark-green Smut Balls",
+      "etype": "Symptom",
+      "description": "个别颖花受侵膨大形成橄榄绿至墨绿色粉球",
+      "is_tail": true,
+      "cluster": "fruit_sym",
+      "aliases": [
+        "稻曲球"
+      ]
+    },
+    {
+      "id": "sym_fruit_brown",
+      "name": "果皮水渍褐变覆白霜",
+      "en_name": "Water-soaked Brown Pericarp with White Down",
+      "etype": "Symptom",
+      "description": "荔枝果蒂处迅速褐变并长出稀疏白色霜状霉层",
+      "is_tail": false,
+      "cluster": "fruit_sym",
+      "aliases": [
+        "果皮白霜"
+      ]
+    },
+    {
+      "id": "sym_fruit_hole",
+      "name": "果蒂蛀孔虫粪落果",
+      "en_name": "Fruit Pedicel Borehole",
+      "etype": "Symptom",
+      "description": "幼果蒂部出现细小蛀孔与褐色虫粪并引发大量落果",
+      "is_tail": false,
+      "cluster": "fruit_sym",
+      "aliases": [
+        "果蒂虫粪"
+      ]
+    },
+    {
+      "id": "sym_mottle_yellow",
+      "name": "叶片不对称斑驳黄化",
+      "en_name": "Asymmetric Blotchy Mottle",
+      "etype": "Symptom",
+      "description": "柑橘老熟叶片呈现左右不对称斑驳黄化与红鼻子果",
+      "is_tail": false,
+      "cluster": "leaf_sym",
+      "aliases": [
+        "斑驳黄化",
+        "红鼻子果"
+      ]
+    },
+    {
+      "id": "sym_crater_spot",
+      "name": "火山口状木栓化隆起斑",
+      "en_name": "Crater-like Corky Lesions",
+      "etype": "Symptom",
+      "description": "叶片和果皮出现木栓化隆起开裂且外围具黄色晕圈",
+      "is_tail": true,
+      "cluster": "leaf_sym",
+      "aliases": [
+        "火山口病斑"
+      ]
+    },
+    {
+      "id": "sym_window_leaf",
+      "name": "心叶半透明窗格食孔",
+      "en_name": "Windowpane Leaf Feeding",
+      "etype": "Symptom",
+      "description": "玉米心叶被啃食形成规则排孔及大量锯末状虫粪",
+      "is_tail": false,
+      "cluster": "leaf_sym",
+      "aliases": [
+        "排孔食斑"
+      ]
+    },
+    {
+      "id": "sym_vascular_brown",
+      "name": "维管束红褐色坏死萎蔫",
+      "en_name": "Vascular Browning and Wilting",
+      "etype": "Symptom",
+      "description": "剖开假茎或主根可见维管束呈红褐色并伴全株急性萎蔫",
+      "is_tail": false,
+      "cluster": "stem_sym",
+      "aliases": [
+        "维管束褐变"
+      ]
+    },
+    {
+      "id": "sym_black_whip",
+      "name": "甘蔗心叶黑色长鞭状物",
+      "en_name": "Black Whip-like Structure",
+      "etype": "Symptom",
+      "description": "甘蔗生长点抽出长达数十厘米的黑色弯曲鞭状孢子囊",
+      "is_tail": true,
+      "cluster": "stem_sym",
+      "aliases": [
+        "黑色长鞭"
+      ]
+    },
+    {
+      "id": "sym_blister_leaf",
+      "name": "嫩叶半透明凸起水泡斑",
+      "en_name": "Translucent Blister Leaf Spots",
+      "etype": "Symptom",
+      "description": "茶树嫩叶正面凹陷背面凸起并覆盖白色粉状担孢子",
+      "is_tail": true,
+      "cluster": "leaf_sym",
+      "aliases": [
+        "水泡凸斑"
+      ]
+    },
+    {
+      "id": "sym_gray_mold_layer",
+      "name": "花果腐烂密生灰色霉层",
+      "en_name": "Dense Gray Mold Layer",
+      "etype": "Symptom",
+      "description": "果蒂或花瓣水渍软腐并迅速覆盖鼠灰色绒毛状霉层",
+      "is_tail": false,
+      "cluster": "fruit_sym",
+      "aliases": [
+        "灰霉层"
+      ]
+    },
+    {
+      "id": "sym_concentric_rot",
+      "name": "果面凹陷同心轮纹斑",
+      "en_name": "Sunken Concentric Lesions",
+      "etype": "Symptom",
+      "description": "果实表面出现圆形凹陷褐斑并排列粉红色黏孢子团",
+      "is_tail": false,
+      "cluster": "fruit_sym",
+      "aliases": [
+        "轮纹凹陷斑"
+      ]
+    },
+    {
+      "id": "sym_witches_cluster",
+      "name": "嫩梢丛枝卷叶花穗畸形",
+      "en_name": "Broom-like Shoot Proliferation",
+      "etype": "Symptom",
+      "description": "龙眼新梢节间极度缩短呈扫帚状丛生且无法正常坐果",
+      "is_tail": true,
+      "cluster": "stem_sym",
+      "aliases": [
+        "丛枝畸形"
+      ]
+    },
+    {
+      "id": "sym_white_powder",
+      "name": "叶面白色粉状菌丝覆盖",
+      "en_name": "White Powdery Coating",
+      "etype": "Symptom",
+      "description": "叶片正反面布满白粉状分生孢子并伴叶片向上卷曲",
+      "is_tail": false,
+      "cluster": "leaf_sym",
+      "aliases": [
+        "白粉层"
+      ]
+    },
+    {
+      "id": "sym_ndvi_drop",
+      "name": "冠层NDVI骤降与叶温升高",
+      "en_name": "Canopy NDVI Drop & High Leaf Temp",
+      "etype": "Symptom",
+      "description": "多光谱植被指数NDVI显著下跌同时热红外冠层温差扩大",
+      "is_tail": false,
+      "cluster": "spectral_sym",
+      "aliases": [
+        "NDVI骤降",
+        "冠层升温"
+      ]
+    },
+    {
+      "id": "sym_leaf_pale",
+      "name": "叶片失绿灰白斑点",
+      "en_name": "Chlorotic Pale Speckles",
+      "etype": "Symptom",
+      "description": "叶面出现密集针尖状失绿灰白点，远观整树暗淡无光",
+      "is_tail": false,
+      "cluster": "leaf_sym",
+      "aliases": [
+        "失绿灰白"
+      ]
+    },
+    {
+      "id": "sym_rust_pustule",
+      "name": "叶背红褐色夏孢子粉堆",
+      "en_name": "Reddish-brown Uredinia Pustules",
+      "etype": "Symptom",
+      "description": "大豆中下部叶片背面密生铁锈色微小疱斑并提前落叶",
+      "is_tail": true,
+      "cluster": "leaf_sym",
+      "aliases": [
+        "锈孢子堆"
+      ]
+    },
+    {
+      "id": "sym_water_lesion",
+      "name": "叶缘暗绿水渍状快速焦枯",
+      "en_name": "Dark-green Water-soaked Blight",
+      "etype": "Symptom",
+      "description": "高湿条件下番茄叶片出现暗绿水渍状大斑并迅速褐腐",
+      "is_tail": false,
+      "cluster": "leaf_sym",
+      "aliases": [
+        "水渍大斑"
+      ]
+    },
+    {
+      "id": "env_high_temp_hum",
+      "name": "高温高湿闷热天气",
+      "en_name": "High Temp & High Humidity",
+      "etype": "Environment",
+      "description": "气温26-32℃且相对湿度超85%，极利于真菌与卵菌爆发",
+      "is_tail": false,
+      "cluster": "weather_env",
+      "aliases": [
+        "高温高湿"
+      ]
+    },
+    {
+      "id": "env_continuous_rain",
+      "name": "连续阴雨寡照",
+      "en_name": "Continuous Rainy Weather",
+      "etype": "Environment",
+      "description": "持续降雨与田间积水，加速孢子飞溅及细菌传播",
+      "is_tail": false,
+      "cluster": "weather_env",
+      "aliases": [
+        "连阴雨"
+      ]
+    },
+    {
+      "id": "env_typhoon",
+      "name": "台风强风暴雨",
+      "en_name": "Typhoon & Strong Wind",
+      "etype": "Environment",
+      "description": "沿海台风造成叶片机械伤口，诱发白叶枯与溃疡病暴发",
+      "is_tail": false,
+      "cluster": "weather_env",
+      "aliases": [
+        "台风风雨"
+      ]
+    },
+    {
+      "id": "env_nitrogen_excess",
+      "name": "偏施氮肥密植郁闭",
+      "en_name": "Excess Nitrogen & Dense Canopy",
+      "etype": "Environment",
+      "description": "田间通风透光差、植株嫩绿贪青，抗病性下降",
+      "is_tail": false,
+      "cluster": "agro_env",
+      "aliases": [
+        "氮肥过量"
+      ]
+    },
+    {
+      "id": "env_heading_stage",
+      "name": "水稻抽穗扬花敏感期",
+      "en_name": "Rice Heading & Flowering Stage",
+      "etype": "Environment",
+      "description": "稻株生殖生长关键窗口，极易受穗颈瘟与稻曲病侵染",
+      "is_tail": false,
+      "cluster": "stage_env",
+      "aliases": [
+        "抽穗扬花期"
+      ]
+    },
+    {
+      "id": "env_psyllid_peak",
+      "name": "柑橘木虱迁飞高峰期",
+      "en_name": "Citrus Psyllid Peak",
+      "etype": "Environment",
+      "description": "春梢与秋梢抽发期木虱活动频繁，加速黄龙病扩散",
+      "is_tail": false,
+      "cluster": "bio_env",
+      "aliases": [
+        "木虱高峰"
+      ]
+    },
+    {
+      "id": "env_mountain_fog",
+      "name": "高山多雾低照微气候",
+      "en_name": "Highland Foggy Microclimate",
+      "etype": "Environment",
+      "description": "潮州高山茶区早晚浓雾高湿，诱发茶饼病流行",
+      "is_tail": true,
+      "cluster": "weather_env",
+      "aliases": [
+        "高山多雾"
+      ]
+    },
+    {
+      "id": "env_greenhouse_cold_wet",
+      "name": "温室低温高湿结露",
+      "en_name": "Greenhouse Cool & Humid",
+      "etype": "Environment",
+      "description": "大棚夜间低温15-20℃叠加棚膜结露，灰霉与晚疫高发",
+      "is_tail": false,
+      "cluster": "agro_env",
+      "aliases": [
+        "大棚低温高湿"
+      ]
+    },
+    {
+      "id": "env_acid_soil",
+      "name": "连作酸化黏重土壤",
+      "en_name": "Acidic Continuous-Cropping Soil",
+      "etype": "Environment",
+      "description": "土壤pH低于5.5且连作障碍严重，土传病原菌富集",
+      "is_tail": false,
+      "cluster": "soil_env",
+      "aliases": [
+        "土壤酸化连作"
+      ]
+    },
+    {
+      "id": "env_monsoon_mig",
+      "name": "季风气流跨境迁飞",
+      "en_name": "Monsoon Cross-border Migration",
+      "etype": "Environment",
+      "description": "西南季风携带褐飞虱与草地贪夜蛾成虫远距离迁入华南",
+      "is_tail": false,
+      "cluster": "weather_env",
+      "aliases": [
+        "季风迁飞"
+      ]
+    },
+    {
+      "id": "env_heatwave_dry",
+      "name": "伏旱持续高温少雨",
+      "en_name": "Prolonged Summer Drought",
+      "etype": "Environment",
+      "description": "连续20天无有效降水且蒸发量大，导致严重水分胁迫",
+      "is_tail": false,
+      "cluster": "weather_env",
+      "aliases": [
+        "持续伏旱"
+      ]
+    },
+    {
+      "id": "env_cold_snap",
+      "name": "倒春寒低温冷潮",
+      "en_name": "Late Spring Cold Snap",
+      "etype": "Environment",
+      "description": "日均温骤降至10℃以下，威胁华南热带果树与早稻秧苗",
+      "is_tail": true,
+      "cluster": "weather_env",
+      "aliases": [
+        "倒春寒"
+      ]
+    },
+    {
+      "id": "env_coastal_tide",
+      "name": "咸潮倒灌土壤返盐",
+      "en_name": "Coastal Saltwater Intrusion",
+      "etype": "Environment",
+      "description": "珠江口沿海耕地咸潮灌溉导致表层电导率EC异常升高",
+      "is_tail": true,
+      "cluster": "soil_env",
+      "aliases": [
+        "咸潮返盐"
+      ]
+    },
+    {
+      "id": "env_dry_warm",
+      "name": "晴热干燥少雨期",
+      "en_name": "Warm & Dry Period",
+      "etype": "Environment",
+      "description": "温暖干燥环境利于叶螨类红蜘蛛与白粉病快速增殖",
+      "is_tail": false,
+      "cluster": "weather_env",
+      "aliases": [
+        "晴热干燥"
+      ]
+    },
+    {
+      "id": "sen_multispec_uav",
+      "name": "多光谱无人机遥感系统",
+      "en_name": "Multispectral UAV System",
+      "etype": "Sensor",
+      "description": "搭载红边/近红外多光谱相机的植保巡田无人机，计算NDVI/NDRE",
+      "is_tail": false,
+      "cluster": "uav_sensor",
+      "aliases": [
+        "多光谱无人机"
+      ]
+    },
+    {
+      "id": "sen_hyperspec",
+      "name": "高光谱成像仪",
+      "en_name": "Hyperspectral Imager",
+      "etype": "Sensor",
+      "description": "获取400-1000nm数百窄波段光谱曲线，用于黄龙病等早期无症状诊断",
+      "is_tail": false,
+      "cluster": "spectral_sensor",
+      "aliases": [
+        "高光谱相机"
+      ]
+    },
+    {
+      "id": "sen_thermal_ir",
+      "name": "热红外测温成像仪",
+      "en_name": "Thermal Infrared Camera",
+      "etype": "Sensor",
+      "description": "监测作物冠层温度分布异常，灵敏捕捉干旱与气孔关闭胁迫",
+      "is_tail": false,
+      "cluster": "spectral_sensor",
+      "aliases": [
+        "热红外传感器"
+      ]
+    },
+    {
+      "id": "sen_rgb_macro",
+      "name": "高分辨率RGB显微成像终端",
+      "en_name": "High-Res RGB Macro Camera",
+      "etype": "Sensor",
+      "description": "采集叶片细粒度病斑、虫卵与孢子堆高清可见光图像",
+      "is_tail": false,
+      "cluster": "vision_sensor",
+      "aliases": [
+        "高清RGB摄像头"
+      ]
+    },
+    {
+      "id": "sen_trap_cam",
+      "name": "智能虫情测报诱捕相机",
+      "en_name": "Smart Pest Trap Camera",
+      "etype": "Sensor",
+      "description": "结合性诱剂与定时补光拍摄，自动识别草地贪夜蛾与飞虱成虫",
+      "is_tail": false,
+      "cluster": "vision_sensor",
+      "aliases": [
+        "虫情测报灯"
+      ]
+    },
+    {
+      "id": "sen_soil_iot",
+      "name": "田间土壤温湿度EC传感节点",
+      "en_name": "Soil Moisture-Temp-EC IoT Node",
+      "etype": "Sensor",
+      "description": "LoRa低功耗多深度土壤含水率、pH与电导率实时监测探头",
+      "is_tail": false,
+      "cluster": "iot_sensor",
+      "aliases": [
+        "土壤IoT节点"
+      ]
+    },
+    {
+      "id": "sen_micro_weather",
+      "name": "农田小气候自动气象站",
+      "en_name": "Field Micro-Weather Station",
+      "etype": "Sensor",
+      "description": "连续监测田间温湿度、叶面露点、风速、降雨与光照辐射",
+      "is_tail": false,
+      "cluster": "iot_sensor",
+      "aliases": [
+        "田间气象站"
+      ]
+    },
+    {
+      "id": "sen_satellite_s2",
+      "name": "Sentinel-2卫星遥感数据",
+      "en_name": "Sentinel-2 Satellite Imagery",
+      "etype": "Sensor",
+      "description": "10米分辨率多光谱宽幅重访遥感，用于区域尺度长势与旱情监测",
+      "is_tail": false,
+      "cluster": "uav_sensor",
+      "aliases": [
+        "卫星遥感"
+      ]
+    },
+    {
+      "id": "sen_acoustic_trap",
+      "name": "害虫声学振翅监测节点",
+      "en_name": "Acoustic Wingbeat Sensor",
+      "etype": "Sensor",
+      "description": "低功耗微声学麦克风阵列，识别特定频段昆虫振翅特征",
+      "is_tail": true,
+      "cluster": "iot_sensor",
+      "aliases": [
+        "声学虫情节点"
+      ]
+    },
+    {
+      "id": "sen_chlorophyll_fluo",
+      "name": "叶绿素荧光成像仪",
+      "en_name": "Chlorophyll Fluorescence Imager",
+      "etype": "Sensor",
+      "description": "测定Fv/Fm光系统II效率，早期感知冷害与盐碱生理损伤",
+      "is_tail": true,
+      "cluster": "spectral_sensor",
+      "aliases": [
+        "叶绿素荧光仪"
+      ]
+    },
+    {
+      "id": "sen_spore_trap",
+      "name": "全自动病原孢子捕捉仪",
+      "en_name": "Automated Spore Trap",
+      "etype": "Sensor",
+      "description": "定时抽气玻片采样配合显微拍照，监测气传稻瘟与锈病孢子浓度",
+      "is_tail": true,
+      "cluster": "vision_sensor",
+      "aliases": [
+        "孢子捕捉仪"
+      ]
+    },
+    {
+      "id": "sen_lidar_uav",
+      "name": "机载轻量化LiDAR激光雷达",
+      "en_name": "UAV Lightweight LiDAR",
+      "etype": "Sensor",
+      "description": "重建果树冠层三维点云结构，辅助精准变量喷雾路径规划",
+      "is_tail": true,
+      "cluster": "uav_sensor",
+      "aliases": [
+        "机载LiDAR"
+      ]
+    },
+    {
+      "id": "sen_gas_enose",
+      "name": "果园电子鼻挥发物传感器",
+      "en_name": "Orchard E-Nose VOC Sensor",
+      "etype": "Sensor",
+      "description": "检测病株早期释放的挥发性有机化合物VOC指纹",
+      "is_tail": true,
+      "cluster": "iot_sensor",
+      "aliases": [
+        "电子鼻传感器"
+      ]
+    },
+    {
+      "id": "sen_greenhouse_cam",
+      "name": "设施轨道巡检双光相机",
+      "en_name": "Greenhouse Rail Dual-Light Cam",
+      "etype": "Sensor",
+      "description": "温室轨道式可见光+红外巡检机器人采集密闭冠层图像",
+      "is_tail": false,
+      "cluster": "vision_sensor",
+      "aliases": [
+        "轨道巡检相机"
+      ]
+    },
+    {
+      "id": "ai_hybrid_search",
+      "name": "混合A*与MCTS路径推理引擎",
+      "en_name": "Hybrid A*+MCTS Path Engine",
+      "etype": "AIModel",
+      "description": "融合A*确定性启发剪枝与MCTS概率探索的知识图谱多跳搜索框架",
+      "is_tail": false,
+      "cluster": "symbolic_ai",
+      "aliases": [
+        "混合搜索",
+        "A*+MCTS"
+      ]
+    },
+    {
+      "id": "ai_astar",
+      "name": "A*启发式图搜索算法",
+      "en_name": "A* Heuristic Graph Search",
+      "etype": "AIModel",
+      "description": "基于路径代价g(v)与语义结构启发h(v)的优先队列最优路径搜索",
+      "is_tail": false,
+      "cluster": "symbolic_ai",
+      "aliases": [
+        "A*搜索"
+      ]
+    },
+    {
+      "id": "ai_mcts",
+      "name": "UCT-MCTS蒙特卡洛树搜索",
+      "en_name": "UCT-MCTS Tree Search",
+      "etype": "AIModel",
+      "description": "通过PUCT选择、扩展、模拟与回传探索高分支稀疏推理路径",
+      "is_tail": false,
+      "cluster": "symbolic_ai",
+      "aliases": [
+        "MCTS"
+      ]
+    },
+    {
+      "id": "ai_ga_opt",
+      "name": "遗传算法GA多目标参数优化器",
+      "en_name": "Genetic Algorithm Optimizer",
+      "etype": "AIModel",
+      "description": "通过锦标赛选择、算术交叉、自适应变异与精英保留联合优化搜索与校准权重",
+      "is_tail": false,
+      "cluster": "swarm_ai",
+      "aliases": [
+        "遗传算法",
+        "GA"
+      ]
+    },
+    {
+      "id": "ai_fewshot_cal",
+      "name": "小样本特征分布校准模块DC",
+      "en_name": "Few-Shot Distribution Calibration",
+      "etype": "AIModel",
+      "description": "借用高资源基类均值与协方差统计量校准长尾稀疏实体嵌入分布",
+      "is_tail": false,
+      "cluster": "fewshot_ai",
+      "aliases": [
+        "分布校准",
+        "特征校准"
+      ]
+    },
+    {
+      "id": "ai_contrastive_rag",
+      "name": "对比式检索增强与幻觉抑制模块",
+      "en_name": "Contrastive RAG & Hallucination Guard",
+      "etype": "AIModel",
+      "description": "构造正证据与对抗负路径计算InfoNCE置信度边际并执行冲突拒答",
+      "is_tail": false,
+      "cluster": "rag_ai",
+      "aliases": [
+        "对比式RAG",
+        "幻觉抑制"
+      ]
+    },
+    {
+      "id": "ai_llm_guide",
+      "name": "大模型语义引导与重排器",
+      "en_name": "LLM Semantic Guide & Reranker",
+      "etype": "AIModel",
+      "description": "利用领域大模型语义先验引导候选关系排序与证据忠实解释生成",
+      "is_tail": false,
+      "cluster": "rag_ai",
+      "aliases": [
+        "大模型语义引导"
+      ]
+    },
+    {
+      "id": "ai_resnet12",
+      "name": "轻量ResNet-12小样本视觉骨干",
+      "en_name": "Lightweight ResNet-12",
+      "etype": "AIModel",
+      "description": "面向小样本细粒度病斑分类的高效残差卷积特征提取主干",
+      "is_tail": false,
+      "cluster": "vision_ai",
+      "aliases": [
+        "ResNet12",
+        "ResNet-12"
+      ]
+    },
+    {
+      "id": "ai_yolov8",
+      "name": "YOLOv8实时目标检测模型",
+      "en_name": "YOLOv8 Real-Time Detector",
+      "etype": "AIModel",
+      "description": "端侧高效单阶段目标检测网络，用于田间虫情与果面病斑定位",
+      "is_tail": false,
+      "cluster": "vision_ai",
+      "aliases": [
+        "YOLOv8"
+      ]
+    },
+    {
+      "id": "ai_vit_spec",
+      "name": "空谱融合ViT视觉Transformer",
+      "en_name": "Spectral-Spatial ViT",
+      "etype": "AIModel",
+      "description": "联合高光谱波段注意力与空间块编码实现早期隐性病害识别",
+      "is_tail": false,
+      "cluster": "vision_ai",
+      "aliases": [
+        "ViT",
+        "光谱Transformer"
+      ]
+    },
+    {
+      "id": "ai_gnn_kg",
+      "name": "关系感知图神经网络R-GCN",
+      "en_name": "Relational GNN (R-GCN)",
+      "etype": "AIModel",
+      "description": "在多关系农情知识图谱上进行邻域消息传递以增强实体结构嵌入",
+      "is_tail": false,
+      "cluster": "symbolic_ai",
+      "aliases": [
+        "R-GCN",
+        "GNN"
+      ]
+    },
+    {
+      "id": "ai_supcon",
+      "name": "监督对比学习SupCon表征头",
+      "en_name": "Supervised Contrastive Learning",
+      "etype": "AIModel",
+      "description": "拉近同类病害特征并推远混淆异类，为概率原型与校准提供紧致空间",
+      "is_tail": false,
+      "cluster": "fewshot_ai",
+      "aliases": [
+        "SupCon",
+        "对比学习"
+      ]
+    },
+    {
+      "id": "ai_gmm_proto",
+      "name": "高斯混合模型GMM多原型建模",
+      "en_name": "Gaussian Mixture Prototypes",
+      "etype": "AIModel",
+      "description": "利用多高斯分量协方差建模非球形复杂高维类别分布",
+      "is_tail": false,
+      "cluster": "fewshot_ai",
+      "aliases": [
+        "GMM原型"
+      ]
+    },
+    {
+      "id": "ai_maml",
+      "name": "元学习MAML快速适应框架",
+      "en_name": "Model-Agnostic Meta-Learning",
+      "etype": "AIModel",
+      "description": "通过双层梯度元优化使病害模型仅需少量样本即可适应新地区品种",
+      "is_tail": false,
+      "cluster": "fewshot_ai",
+      "aliases": [
+        "MAML"
+      ]
+    },
+    {
+      "id": "ai_lstm_ts",
+      "name": "时序注意力BiLSTM-Transformer",
+      "en_name": "Temporal Attention BiLSTM",
+      "etype": "AIModel",
+      "description": "融合历史气象与土壤IoT时序数据预测病虫害爆发风险指数",
+      "is_tail": false,
+      "cluster": "ts_ai",
+      "aliases": [
+        "时序预测网络"
+      ]
+    },
+    {
+      "id": "ai_aco_route",
+      "name": "蚁群算法ACO植保航线规划",
+      "en_name": "Ant Colony Optimization Routing",
+      "etype": "AIModel",
+      "description": "基于信息素正反馈优化多地块无人机变量施药最短作业路径",
+      "is_tail": false,
+      "cluster": "swarm_ai",
+      "aliases": [
+        "蚁群算法",
+        "ACO"
+      ]
+    },
+    {
+      "id": "ai_pso_ctrl",
+      "name": "粒子群算法PSO水肥参数整定",
+      "en_name": "Particle Swarm Optimization",
+      "etype": "AIModel",
+      "description": "群体协作寻优滴灌水肥EC/pH控制策略以降低能耗与流失",
+      "is_tail": false,
+      "cluster": "swarm_ai",
+      "aliases": [
+        "粒子群算法",
+        "PSO"
+      ]
+    },
+    {
+      "id": "ai_unet_seg",
+      "name": "轻量化U-Net病斑像素分割网络",
+      "en_name": "Lightweight U-Net Segmentation",
+      "etype": "AIModel",
+      "description": "精准分割叶片病斑面积占比并定量评估病情严重度分级",
+      "is_tail": false,
+      "cluster": "vision_ai",
+      "aliases": [
+        "U-Net"
+      ]
+    },
+    {
+      "id": "ai_audio_cnn",
+      "name": "梅尔频谱轻量Audio-CNN",
+      "en_name": "Mel-Spectrogram Audio-CNN",
+      "etype": "AIModel",
+      "description": "基于时频梅尔谱图识别害虫振翅声纹实现夜间虫情监测",
+      "is_tail": true,
+      "cluster": "vision_ai",
+      "aliases": [
+        "声纹CNN"
+      ]
+    },
+    {
+      "id": "ai_fed_agri",
+      "name": "跨农场联邦学习FedAvg框架",
+      "en_name": "Federated Learning FedAvg",
+      "etype": "AIModel",
+      "description": "在保护各基地私有农情数据前提下协同训练泛化病害诊断模型",
+      "is_tail": true,
+      "cluster": "fewshot_ai",
+      "aliases": [
+        "联邦学习"
+      ]
+    },
+    {
+      "id": "ai_pinn_water",
+      "name": "物理信息神经网络PINN蒸散模型",
+      "en_name": "Physics-Informed Neural Network",
+      "etype": "AIModel",
+      "description": "将Penman-Monteith水热物理方程嵌入神经网络提升旱情预测可信度",
+      "is_tail": true,
+      "cluster": "ts_ai",
+      "aliases": [
+        "PINN"
+      ]
+    },
+    {
+      "id": "ai_sarb_blending",
+      "name": "语义感知表征混合SARB框架",
+      "en_name": "Semantic-Aware Representation Blending",
+      "etype": "AIModel",
+      "description": "在部分标注场景下通过类别语义混合补全未知多标签病害特征",
+      "is_tail": true,
+      "cluster": "fewshot_ai",
+      "aliases": [
+        "SARB"
+      ]
+    },
+    {
+      "id": "ai_crf_ner",
+      "name": "农情领域实体关系联合抽取器",
+      "en_name": "Agri-NER & Relation Extractor",
+      "etype": "AIModel",
+      "description": "从农技文献与植保手册中自动抽取实体三元组构建动态知识图谱",
+      "is_tail": false,
+      "cluster": "rag_ai",
+      "aliases": [
+        "实体抽取器"
+      ]
+    },
+    {
+      "id": "ai_quant_int8",
+      "name": "端侧INT8量化剪枝加速引擎",
+      "en_name": "INT8 Quantization & Pruning",
+      "etype": "AIModel",
+      "description": "通过通道剪枝与TensorRT INT8量化压缩模型延迟适配边缘芯片",
+      "is_tail": false,
+      "cluster": "vision_ai",
+      "aliases": [
+        "INT8量化"
+      ]
+    },
+    {
+      "id": "trt_tricyclazole",
+      "name": "三环唑精准变量飞防喷雾",
+      "en_name": "Tricyclazole Variable UAV Spraying",
+      "etype": "Treatment",
+      "description": "针对稻瘟病高风险网格按病害热力图实施精准减量变量施药",
+      "is_tail": false,
+      "cluster": "chem_trt",
+      "aliases": [
+        "三环唑喷雾"
+      ]
+    },
+    {
+      "id": "trt_bactericide",
+      "name": "噻菌铜定向防控与排涝降湿",
+      "en_name": "Thiediazole-Copper & Drainage",
+      "etype": "Treatment",
+      "description": "台风后及时排干田间积水并喷施铜制剂阻断细菌维管束扩散",
+      "is_tail": false,
+      "cluster": "chem_trt",
+      "aliases": [
+        "铜制剂防控"
+      ]
+    },
+    {
+      "id": "trt_validamycin",
+      "name": "井冈霉素基部定向喷雾控氮",
+      "en_name": "Validamycin Directed Spray",
+      "etype": "Treatment",
+      "description": "控制中后期氮肥并针对水稻叶鞘基部实施高穿透精准施药",
+      "is_tail": false,
+      "cluster": "chem_trt",
+      "aliases": [
+        "井冈霉素"
+      ]
+    },
+    {
+      "id": "trt_thiamethoxam",
+      "name": "吡蚜酮与噻虫嗪靶向施药",
+      "en_name": "Pymetrozine-Thiamethoxam Targeted Control",
+      "etype": "Treatment",
+      "description": "在褐飞虱低龄若虫高峰期对稻丛基部精准施药并保护天敌",
+      "is_tail": false,
+      "cluster": "chem_trt",
+      "aliases": [
+        "靶向治虱"
+      ]
+    },
+    {
+      "id": "trt_tebuconazole",
+      "name": "戊唑醇破口前预防性施药",
+      "en_name": "Tebuconazole Pre-heading Protection",
+      "etype": "Treatment",
+      "description": "于水稻破口抽穗前5-7天关键窗口预防稻曲病菌侵染",
+      "is_tail": true,
+      "cluster": "chem_trt",
+      "aliases": [
+        "破口前施药"
+      ]
+    },
+    {
+      "id": "trt_pyraclostrobin",
+      "name": "吡唑醚菌酯雨前保护性喷施",
+      "en_name": "Pyraclostrobin Protective Spray",
+      "etype": "Treatment",
+      "description": "在连续阴雨来临前对荔枝花穗果穗喷施保护性杀菌剂并清园",
+      "is_tail": false,
+      "cluster": "chem_trt",
+      "aliases": [
+        "荔枝雨前防护"
+      ]
+    },
+    {
+      "id": "trt_pheromone_trap",
+      "name": "性信息素迷向诱捕与生物防治",
+      "en_name": "Pheromone Trapping & Biocontrol",
+      "etype": "Treatment",
+      "description": "布设性诱芯配释放赤眼蜂等天敌绿色压低蒂蛀虫与夜蛾种群",
+      "is_tail": false,
+      "cluster": "bio_trt",
+      "aliases": [
+        "性诱生防"
+      ]
+    },
+    {
+      "id": "trt_hlb_eradicate",
+      "name": "木虱统防统治与病树清除补种",
+      "en_name": "Psyllid Area-wide Control & Tree Removal",
+      "etype": "Treatment",
+      "description": "全域同步防控木虱传播媒介、严格挖除黄龙病株并补种无毒苗",
+      "is_tail": false,
+      "cluster": "agro_trt",
+      "aliases": [
+        "清病树防木虱"
+      ]
+    },
+    {
+      "id": "trt_canker_prune",
+      "name": "剪除病梢与春梢铜制剂保护",
+      "en_name": "Infected Shoot Pruning & Copper Spray",
+      "etype": "Treatment",
+      "description": "台风前后修剪病枝并保护嫩梢防止柑橘溃疡病细菌侵入",
+      "is_tail": true,
+      "cluster": "agro_trt",
+      "aliases": [
+        "剪病梢护嫩梢"
+      ]
+    },
+    {
+      "id": "trt_bt_biopest",
+      "name": "苏云金杆菌Bt生物农药靶向喷施",
+      "en_name": "Bt Biopesticide Targeted Spray",
+      "etype": "Treatment",
+      "description": "针对草地贪夜蛾低龄幼虫心叶喇叭口期实施环境友好型Bt防控",
+      "is_tail": false,
+      "cluster": "bio_trt",
+      "aliases": [
+        "Bt生物防治"
+      ]
+    },
+    {
+      "id": "trt_soil_biocontrol",
+      "name": "生防木霉菌灌根与土壤调酸",
+      "en_name": "Trichoderma Drench & Soil pH Buffering",
+      "etype": "Treatment",
+      "description": "施用生石灰调高酸性土pH并结合木霉/枯草芽孢杆菌抑制土传病菌",
+      "is_tail": false,
+      "cluster": "bio_trt",
+      "aliases": [
+        "木霉调酸灌根"
+      ]
+    },
+    {
+      "id": "trt_resistant_breed",
+      "name": "抗病基因品种轮换与脱毒种苗",
+      "en_name": "Resistant Cultivar & Virus-free Seedlings",
+      "etype": "Treatment",
+      "description": "更换高抗病品种与脱毒组培苗，从遗传源头阻断枯萎病与鬼帚病",
+      "is_tail": false,
+      "cluster": "agro_trt",
+      "aliases": [
+        "抗病脱毒育种"
+      ]
+    },
+    {
+      "id": "trt_greenhouse_vent",
+      "name": "温室智能除湿通风与臭氧消杀",
+      "en_name": "Smart Greenhouse Dehumidification",
+      "etype": "Treatment",
+      "description": "联动环流风机、天窗与热泵将棚内夜间湿度压至75%以下抑制灰霉",
+      "is_tail": false,
+      "cluster": "smart_trt",
+      "aliases": [
+        "智能除湿控湿"
+      ]
+    },
+    {
+      "id": "trt_precision_drip",
+      "name": "精准滴灌水肥一体化动态调控",
+      "en_name": "Precision Drip Fertigation Control",
+      "etype": "Treatment",
+      "description": "依据土壤含水率与冠层热红外指数闭环调节灌溉量与水肥配方",
+      "is_tail": false,
+      "cluster": "smart_trt",
+      "aliases": [
+        "精准水肥滴灌"
+      ]
+    },
+    {
+      "id": "trt_frost_fan",
+      "name": "果园防霜风机与微喷抗寒保护",
+      "en_name": "Orchard Anti-Frost Fan & Micro-Mist",
+      "etype": "Treatment",
+      "description": "寒潮预警触发高空扰流风机与树冠微喷成冰潜热防冻",
+      "is_tail": true,
+      "cluster": "smart_trt",
+      "aliases": [
+        "防霜微喷抗寒"
+      ]
+    },
+    {
+      "id": "trt_salt_leach",
+      "name": "暗管排盐洗碱与耐盐菌肥施用",
+      "en_name": "Subsurface Salt Leaching & Biofertilizer",
+      "etype": "Treatment",
+      "description": "淡水淋洗配合暗管排盐降低根区EC值并增施有机耐盐菌剂",
+      "is_tail": true,
+      "cluster": "agro_trt",
+      "aliases": [
+        "排盐洗碱"
+      ]
+    },
+    {
+      "id": "trt_tea_shade_pick",
+      "name": "高山茶园分批嫩采与通风降湿",
+      "en_name": "Selective Plucking & Canopy Ventilation",
+      "etype": "Treatment",
+      "description": "及时分批采摘茶饼病嫩梢并修剪过密枝条改善茶行通风透光",
+      "is_tail": true,
+      "cluster": "agro_trt",
+      "aliases": [
+        "嫩采通风控病"
+      ]
+    },
+    {
+      "id": "trt_mite_predator",
+      "name": "释放捕食螨与矿物油绿色防控",
+      "en_name": "Predatory Mite Release & Mineral Oil",
+      "etype": "Treatment",
+      "description": "以螨治螨释放胡瓜钝绥螨并配合99%矿物油乳剂降低抗药性",
+      "is_tail": false,
+      "cluster": "bio_trt",
+      "aliases": [
+        "捕食螨生防"
+      ]
+    },
+    {
+      "id": "trt_sulfur_bio",
+      "name": "硫磺熏蒸器与枯草芽孢杆菌联防",
+      "en_name": "Sulfur Vaporizer & Bacillus Control",
+      "etype": "Treatment",
+      "description": "设施草莓夜间间歇微量硫磺熏蒸结合生防菌剂抑制白粉病菌丝",
+      "is_tail": false,
+      "cluster": "bio_trt",
+      "aliases": [
+        "生防控白粉"
+      ]
+    },
+    {
+      "id": "trt_hot_cane_seed",
+      "name": "温汤浸种消毒与无病蔗种繁育",
+      "en_name": "Hot-Water Seed Cane Disinfection",
+      "etype": "Treatment",
+      "description": "52℃温汤浸种20分钟灭活甘蔗种茎潜伏黑穗病菌丝",
+      "is_tail": true,
+      "cluster": "agro_trt",
+      "aliases": [
+        "温汤浸种消毒"
+      ]
+    },
+    {
+      "id": "dep_jetson_orin",
+      "name": "Jetson Orin Nano边缘计算盒",
+      "en_name": "Jetson Orin Nano Edge Box",
+      "etype": "Deployment",
+      "description": "15W低功耗AI边缘推理终端，支持TensorRT FP16/INT8田间实时检测",
+      "is_tail": false,
+      "cluster": "edge_dep",
+      "aliases": [
+        "Jetson边缘盒"
+      ]
+    },
+    {
+      "id": "dep_uav_spray",
+      "name": "智能飞防植保无人机执行终端",
+      "en_name": "Autonomous Spraying UAV Terminal",
+      "etype": "Deployment",
+      "description": "接收处方图与ACO航线执行厘米级RTK变量喷洒作业",
+      "is_tail": false,
+      "cluster": "uav_dep",
+      "aliases": [
+        "植保无人机终端"
+      ]
+    },
+    {
+      "id": "dep_rpi_node",
+      "name": "树莓派5低成本田间监控节点",
+      "en_name": "Raspberry Pi 5 Field Node",
+      "etype": "Deployment",
+      "description": "太阳能供电轻量边缘设备，运行INT8量化虫情与声纹识别模型",
+      "is_tail": false,
+      "cluster": "edge_dep",
+      "aliases": [
+        "树莓派边缘节点"
+      ]
+    },
+    {
+      "id": "dep_digital_twin",
+      "name": "智慧农田数字孪生决策平台",
+      "en_name": "Smart Farm Digital Twin Platform",
+      "etype": "Deployment",
+      "description": "集成时空知识图谱、气象预警与三维地块仿真的云边管理中枢",
+      "is_tail": false,
+      "cluster": "cloud_dep",
+      "aliases": [
+        "农田数字孪生平台"
+      ]
+    },
+    {
+      "id": "dep_orchard_cloud",
+      "name": "岭南智慧果园云边协同系统",
+      "en_name": "Lingnan Smart Orchard Cloud-Edge",
+      "etype": "Deployment",
+      "description": "面向荔枝柑橘龙眼果园的病虫害诊断与农事派单协同平台",
+      "is_tail": false,
+      "cluster": "cloud_dep",
+      "aliases": [
+        "智慧果园系统"
+      ]
+    },
+    {
+      "id": "dep_greenhouse_plc",
+      "name": "设施温室PLC环控联动控制器",
+      "en_name": "Greenhouse PLC Climate Controller",
+      "etype": "Deployment",
+      "description": "工业级闭环执行控制器，直连风机、遮阳帘、滴灌阀与除湿机",
+      "is_tail": false,
+      "cluster": "iot_dep",
+      "aliases": [
+        "温室PLC控制器"
+      ]
+    },
+    {
+      "id": "dep_mobile_app",
+      "name": "农技专家移动助手小程序",
+      "en_name": "Agri-Expert Mobile App",
+      "etype": "Deployment",
+      "description": "面向基层农技员与农户的拍照识病、多跳问答与处方推送终端",
+      "is_tail": false,
+      "cluster": "app_dep",
+      "aliases": [
+        "农技移动终端"
+      ]
+    },
+    {
+      "id": "dep_lora_gateway",
+      "name": "广域LoRaWAN农情边缘网关",
+      "en_name": "LoRaWAN Field Edge Gateway",
+      "etype": "Deployment",
+      "description": "覆盖5公里农田传感网络，负责多节点土壤气象数据汇聚与边缘预警",
+      "is_tail": false,
+      "cluster": "iot_dep",
+      "aliases": [
+        "LoRa边缘网关"
+      ]
+    },
+    {
+      "id": "dep_breeding_lab",
+      "name": "分子育种智能表型分析工作站",
+      "en_name": "Smart Phenotyping Breeding Workstation",
+      "etype": "Deployment",
+      "description": "结合高光谱表型与抗病知识图谱加速华南特色作物品种选育",
+      "is_tail": true,
+      "cluster": "cloud_dep",
+      "aliases": [
+        "表型育种工作站"
+      ]
+    },
+    {
+      "id": "dep_sat_gis",
+      "name": "县域农情GIS遥感监测中心",
+      "en_name": "County-level Agri-GIS Remote Center",
+      "etype": "Deployment",
+      "description": "融合卫星遥感与县域植保数据生成全域旱情与虫情风险专题图",
+      "is_tail": true,
+      "cluster": "cloud_dep",
+      "aliases": [
+        "县域遥感中心"
+      ]
+    },
+    {
+      "id": "dep_robot_rover",
+      "name": "果园履带式自主巡检机器人",
+      "en_name": "Orchard Autonomous Inspection Rover",
+      "etype": "Deployment",
+      "description": "搭载LiDAR与双光相机在树冠下自主导航采集近距离病害图像",
+      "is_tail": true,
+      "cluster": "uav_dep",
+      "aliases": [
+        "果园巡检机器人"
+      ]
+    },
+    {
+      "id": "dep_aqua_valve",
+      "name": "无线太阳能智能水肥电磁阀阵列",
+      "en_name": "Solar Smart Fertigation Valve Array",
+      "etype": "Deployment",
+      "description": "按区块接收PSO水肥处方实现精准按需滴灌与排盐调控",
+      "is_tail": false,
+      "cluster": "iot_dep",
+      "aliases": [
+        "智能水肥阀组"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "crop_rice",
+      "relation": "susceptible_to",
+      "target": "dis_blast",
+      "confidence": 0.96,
+      "evidence": "水稻全生育期高发真菌病害为稻瘟病",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_rice",
+      "relation": "susceptible_to",
+      "target": "dis_blight",
+      "confidence": 0.92,
+      "evidence": "华南晚稻台风季高发细菌性白叶枯病",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_rice",
+      "relation": "susceptible_to",
+      "target": "dis_sheath",
+      "confidence": 0.93,
+      "evidence": "密植高氮稻田极易发生稻纹枯病",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_rice",
+      "relation": "susceptible_to",
+      "target": "dis_bph",
+      "confidence": 0.95,
+      "evidence": "迁飞性褐飞虱是华南水稻头号虫害",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_rice",
+      "relation": "susceptible_to",
+      "target": "dis_false_smut",
+      "confidence": 0.88,
+      "evidence": "抽穗扬花期遇连阴雨易发稻曲病",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_huahang",
+      "relation": "related_variant",
+      "target": "crop_rice",
+      "confidence": 0.95,
+      "evidence": "华航丝苗属于华南农业大学培育的优质水稻品种",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_huahang",
+      "relation": "susceptible_to",
+      "target": "dis_blast",
+      "confidence": 0.91,
+      "evidence": "华航丝苗在高温高湿环境下需重点监测穗颈瘟",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_huahang",
+      "relation": "susceptible_to",
+      "target": "dis_false_smut",
+      "confidence": 0.89,
+      "evidence": "优质丝苗米抽穗期遇雨存在稻曲病侵染风险",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "env_high_temp_hum",
+      "relation": "aggravated_by",
+      "target": "dis_blast",
+      "confidence": 0.94,
+      "evidence": "高温高湿伴露水滞留显著加速稻瘟病孢子萌发",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "env_heading_stage",
+      "relation": "aggravated_by",
+      "target": "dis_blast",
+      "confidence": 0.92,
+      "evidence": "抽穗扬花期是水稻穗颈瘟最敏感侵染窗口",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "env_heading_stage",
+      "relation": "aggravated_by",
+      "target": "dis_false_smut",
+      "confidence": 0.95,
+      "evidence": "水稻破口抽穗期遇连阴雨极易诱发稻曲病",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "env_typhoon",
+      "relation": "aggravated_by",
+      "target": "dis_blight",
+      "confidence": 0.96,
+      "evidence": "台风暴雨撕裂叶片并随雨水扩散白叶枯病原菌",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "env_nitrogen_excess",
+      "relation": "aggravated_by",
+      "target": "dis_sheath",
+      "confidence": 0.94,
+      "evidence": "偏施氮肥与群体郁闭导致稻纹枯病迅速向上蔓延",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "env_monsoon_mig",
+      "relation": "aggravated_by",
+      "target": "dis_bph",
+      "confidence": 0.95,
+      "evidence": "西南季风气流携带褐飞虱跨境大量迁入华南稻区",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_blast",
+      "relation": "exhibits",
+      "target": "sym_spindle_spot",
+      "confidence": 0.97,
+      "evidence": "叶瘟典型表现为中央灰白边缘褐色的梭形病斑",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_blast",
+      "relation": "exhibits",
+      "target": "sym_neck_rot",
+      "confidence": 0.95,
+      "evidence": "穗颈瘟导致穗颈发黑折断并形成空秕白穗",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_blight",
+      "relation": "exhibits",
+      "target": "sym_edge_blight",
+      "confidence": 0.96,
+      "evidence": "白叶枯病沿叶缘呈现波纹状黄化焦枯条斑",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_sheath",
+      "relation": "exhibits",
+      "target": "sym_cloud_sheath",
+      "confidence": 0.96,
+      "evidence": "稻纹枯病在叶鞘上形成典型云纹状水渍斑",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_bph",
+      "relation": "exhibits",
+      "target": "sym_hopperburn",
+      "confidence": 0.97,
+      "evidence": "褐飞虱聚集稻丛基部刺吸造成冒穿倒伏",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_false_smut",
+      "relation": "exhibits",
+      "target": "sym_smut_ball",
+      "confidence": 0.97,
+      "evidence": "稻曲病使受侵颖花膨大为墨绿色稻曲菌球",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_blast",
+      "relation": "detected_by",
+      "target": "sen_multispec_uav",
+      "confidence": 0.93,
+      "evidence": "多光谱无人机可快速提取大田稻瘟病空间分布热力图",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_blast",
+      "relation": "detected_by",
+      "target": "sen_spore_trap",
+      "confidence": 0.9,
+      "evidence": "全自动病原孢子捕捉仪可提前3-5天监测空气稻瘟孢子峰值",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_blight",
+      "relation": "detected_by",
+      "target": "sen_multispec_uav",
+      "confidence": 0.91,
+      "evidence": "多光谱红边波段对白叶枯叶缘失绿高度敏感",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_sheath",
+      "relation": "detected_by",
+      "target": "sen_rgb_macro",
+      "confidence": 0.89,
+      "evidence": "高清RGB终端可精准捕捉叶鞘云纹斑与菌核细节",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_bph",
+      "relation": "detected_by",
+      "target": "sen_trap_cam",
+      "confidence": 0.94,
+      "evidence": "智能虫情测报诱捕相机自动计数迁飞褐飞虱成虫",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_bph",
+      "relation": "detected_by",
+      "target": "sen_acoustic_trap",
+      "confidence": 0.87,
+      "evidence": "害虫声学振翅监测节点可在田间低光条件下识别飞虱频谱",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_false_smut",
+      "relation": "detected_by",
+      "target": "sen_rgb_macro",
+      "confidence": 0.92,
+      "evidence": "高分辨率RGB显微成像可准确分辨抽穗期墨绿色稻曲球",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_blast",
+      "relation": "recommends",
+      "target": "trt_tricyclazole",
+      "confidence": 0.96,
+      "evidence": "三环唑精准变量飞防喷雾是稻瘟病核心化学防控方案",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_blight",
+      "relation": "recommends",
+      "target": "trt_bactericide",
+      "confidence": 0.95,
+      "evidence": "排涝降湿配合噻菌铜定向喷施可有效遏制细菌性白叶枯",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_sheath",
+      "relation": "recommends",
+      "target": "trt_validamycin",
+      "confidence": 0.94,
+      "evidence": "控制氮肥并基部喷施井冈霉素可显著压低稻纹枯病指",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_bph",
+      "relation": "recommends",
+      "target": "trt_thiamethoxam",
+      "confidence": 0.95,
+      "evidence": "吡蚜酮与噻虫嗪对稻丛基部低龄若虫靶向施药防效突出",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_false_smut",
+      "relation": "recommends",
+      "target": "trt_tebuconazole",
+      "confidence": 0.95,
+      "evidence": "水稻破口前5-7天喷施戊唑醇是预防稻曲病的黄金窗口措施",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_litchi",
+      "relation": "susceptible_to",
+      "target": "dis_downy",
+      "confidence": 0.96,
+      "evidence": "荔枝花果期头号真菌卵菌病害为霜疫霉病",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_litchi",
+      "relation": "susceptible_to",
+      "target": "dis_borer",
+      "confidence": 0.95,
+      "evidence": "荔枝蒂蛀虫严重影响坐果率与商品果品质",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_feizixiao",
+      "relation": "related_variant",
+      "target": "crop_litchi",
+      "confidence": 0.96,
+      "evidence": "妃子笑为华南早熟主栽荔枝品种",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_feizixiao",
+      "relation": "susceptible_to",
+      "target": "dis_downy",
+      "confidence": 0.93,
+      "evidence": "妃子笑幼果转色期遇连阴雨极易爆发霜疫霉病",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_nuomici",
+      "relation": "related_variant",
+      "target": "crop_litchi",
+      "confidence": 0.96,
+      "evidence": "糯米糍为岭南精品晚熟荔枝长尾品种",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_nuomici",
+      "relation": "susceptible_to",
+      "target": "dis_borer",
+      "confidence": 0.92,
+      "evidence": "糯米糍采前蒂蛀虫蛀果率高，需重点诱捕预警",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_longan",
+      "relation": "susceptible_to",
+      "target": "dis_witches_broom",
+      "confidence": 0.94,
+      "evidence": "储良龙眼需严格防范病毒性鬼帚病蔓延",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "env_continuous_rain",
+      "relation": "aggravated_by",
+      "target": "dis_downy",
+      "confidence": 0.97,
+      "evidence": "花果期连续阴雨高湿直接诱发荔枝霜疫霉病大爆发",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "env_high_temp_hum",
+      "relation": "aggravated_by",
+      "target": "dis_anthracnose",
+      "confidence": 0.92,
+      "evidence": "高温高湿环境加速果蔬炭疽病孢子侵染与果面腐烂",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_downy",
+      "relation": "exhibits",
+      "target": "sym_fruit_brown",
+      "confidence": 0.97,
+      "evidence": "荔枝霜疫霉病典型表现为果蒂褐变并覆稀疏白霜",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_borer",
+      "relation": "exhibits",
+      "target": "sym_fruit_hole",
+      "confidence": 0.96,
+      "evidence": "荔枝蒂蛀虫导致果蒂细小蛀孔、虫粪及大量落果",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_witches_broom",
+      "relation": "exhibits",
+      "target": "sym_witches_cluster",
+      "confidence": 0.97,
+      "evidence": "龙眼鬼帚病造成嫩梢丛枝卷叶与花穗扫帚状畸形",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_downy",
+      "relation": "detected_by",
+      "target": "sen_micro_weather",
+      "confidence": 0.91,
+      "evidence": "果园小气候自动气象站监测叶面结露与降雨触发霜疫霉预警",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_downy",
+      "relation": "detected_by",
+      "target": "sen_rgb_macro",
+      "confidence": 0.9,
+      "evidence": "高分辨率RGB成像终端近距拍摄果穗霜疫霉早期褐变与白霜",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_borer",
+      "relation": "detected_by",
+      "target": "sen_trap_cam",
+      "confidence": 0.94,
+      "evidence": "性诱智能测报相机精准监测蒂蛀虫羽化高峰期",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_witches_broom",
+      "relation": "detected_by",
+      "target": "sen_multispec_uav",
+      "confidence": 0.9,
+      "evidence": "多光谱无人机可识别果园顶部丛枝畸形冠层异常斑块",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_downy",
+      "relation": "recommends",
+      "target": "trt_pyraclostrobin",
+      "confidence": 0.95,
+      "evidence": "雨前抢晴喷施吡唑醚菌酯保护果穗并及时清园排湿",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_borer",
+      "relation": "recommends",
+      "target": "trt_pheromone_trap",
+      "confidence": 0.94,
+      "evidence": "采用性信息素迷向诱捕结合释放天敌压低荔枝蒂蛀虫基数",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_witches_broom",
+      "relation": "recommends",
+      "target": "trt_resistant_breed",
+      "confidence": 0.94,
+      "evidence": "鬼帚病无特效化学药剂，核心在于剪除病枝与繁育脱毒抗病种苗",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_citrus",
+      "relation": "susceptible_to",
+      "target": "dis_hlb",
+      "confidence": 0.97,
+      "evidence": "柑橘产业最大毁灭性检疫威胁为柑橘黄龙病",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_citrus",
+      "relation": "susceptible_to",
+      "target": "dis_citrus_mite",
+      "confidence": 0.93,
+      "evidence": "晴热干燥季节柑橘红蜘蛛易暴发成灾",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_gonggan",
+      "relation": "related_variant",
+      "target": "crop_citrus",
+      "confidence": 0.96,
+      "evidence": "德庆贡柑为广东特色长尾柑橘品种",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_gonggan",
+      "relation": "susceptible_to",
+      "target": "dis_hlb",
+      "confidence": 0.95,
+      "evidence": "德庆贡柑高度易感柑橘黄龙病",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_gonggan",
+      "relation": "susceptible_to",
+      "target": "dis_anthracnose",
+      "confidence": 0.89,
+      "evidence": "贡柑果皮细嫩易受炭疽病侵染",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_pomelo",
+      "relation": "related_variant",
+      "target": "crop_citrus",
+      "confidence": 0.94,
+      "evidence": "梅州金柚属于芸香科柑橘属特色长尾品种",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_pomelo",
+      "relation": "susceptible_to",
+      "target": "dis_canker",
+      "confidence": 0.94,
+      "evidence": "梅州金柚遇台风伤口极易爆发细菌性柑橘溃疡病",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "env_psyllid_peak",
+      "relation": "aggravated_by",
+      "target": "dis_hlb",
+      "confidence": 0.98,
+      "evidence": "柑橘木虱吸食传毒是黄龙病田间快速扩散的唯一自然虫媒途径",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "env_typhoon",
+      "relation": "aggravated_by",
+      "target": "dis_canker",
+      "confidence": 0.95,
+      "evidence": "台风强风摩擦叶片伤口极易诱发柑橘溃疡病流行",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "env_dry_warm",
+      "relation": "aggravated_by",
+      "target": "dis_citrus_mite",
+      "confidence": 0.95,
+      "evidence": "晴热干燥天气显著缩短红蜘蛛世代周期导致种群激增",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_hlb",
+      "relation": "exhibits",
+      "target": "sym_mottle_yellow",
+      "confidence": 0.98,
+      "evidence": "黄龙病典型症状为老熟叶片不对称斑驳黄化与红鼻子果",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_canker",
+      "relation": "exhibits",
+      "target": "sym_crater_spot",
+      "confidence": 0.97,
+      "evidence": "柑橘溃疡病在叶果表面形成火山口状木栓化隆起斑",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_citrus_mite",
+      "relation": "exhibits",
+      "target": "sym_leaf_pale",
+      "confidence": 0.95,
+      "evidence": "红蜘蛛刺吸汁液导致叶片出现密集失绿灰白斑点",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_hlb",
+      "relation": "detected_by",
+      "target": "sen_hyperspec",
+      "confidence": 0.97,
+      "evidence": "高光谱成像仪可通过特征波段在显症前实现黄龙病早期精准识别",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_hlb",
+      "relation": "detected_by",
+      "target": "sen_gas_enose",
+      "confidence": 0.88,
+      "evidence": "电子鼻挥发物传感器可检测黄龙病树早期特征VOC释放变化",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_canker",
+      "relation": "detected_by",
+      "target": "sen_rgb_macro",
+      "confidence": 0.94,
+      "evidence": "高清RGB成像终端清晰捕捉火山口状木栓化晕圈特征",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_citrus_mite",
+      "relation": "detected_by",
+      "target": "sen_rgb_macro",
+      "confidence": 0.92,
+      "evidence": "高分辨率显微RGB图像配合检测模型可自动统计叶背虫口密度",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_hlb",
+      "relation": "recommends",
+      "target": "trt_hlb_eradicate",
+      "confidence": 0.98,
+      "evidence": "黄龙病目前不可治愈，必须坚持木虱统防统治、坚决砍除病树并补种无毒苗",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_canker",
+      "relation": "recommends",
+      "target": "trt_canker_prune",
+      "confidence": 0.95,
+      "evidence": "剪除病梢并在台风前后喷施铜制剂保护嫩梢可阻断溃疡病",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_citrus_mite",
+      "relation": "recommends",
+      "target": "trt_mite_predator",
+      "confidence": 0.94,
+      "evidence": "释放捕食螨配合矿物油可绿色长效控制红蜘蛛并延缓抗药性",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_maize",
+      "relation": "susceptible_to",
+      "target": "dis_faw",
+      "confidence": 0.97,
+      "evidence": "草地贪夜蛾对华南玉米苗期至穗期危害极其严重",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_maize",
+      "relation": "susceptible_to",
+      "target": "dis_maize_blight",
+      "confidence": 0.91,
+      "evidence": "玉米中后期高湿环境易发大斑病",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_sweetcorn",
+      "relation": "related_variant",
+      "target": "crop_maize",
+      "confidence": 0.96,
+      "evidence": "华美甜玉米为华南鲜食玉米特色长尾品种",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_sweetcorn",
+      "relation": "susceptible_to",
+      "target": "dis_faw",
+      "confidence": 0.96,
+      "evidence": "鲜食甜玉米糖分高且嫩叶多，极易招引草地贪夜蛾产卵取食",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_soybean",
+      "relation": "susceptible_to",
+      "target": "dis_soy_rust",
+      "confidence": 0.93,
+      "evidence": "华南秋大豆易发气传大豆锈病导致叶片早衰",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_soybean",
+      "relation": "susceptible_to",
+      "target": "dis_drought",
+      "confidence": 0.9,
+      "evidence": "大豆开花结荚期遇伏旱将导致严重落花落荚",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_peanut",
+      "relation": "susceptible_to",
+      "target": "dis_peanut_wilt",
+      "confidence": 0.94,
+      "evidence": "华南连作酸化旱地花生高发细菌性青枯病",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_sugarcane",
+      "relation": "susceptible_to",
+      "target": "dis_cane_smut",
+      "confidence": 0.94,
+      "evidence": "宿根甘蔗易发系统侵染型黑穗病",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_tea",
+      "relation": "susceptible_to",
+      "target": "dis_tea_blister",
+      "confidence": 0.92,
+      "evidence": "多雾高山茶园高发茶饼病危害名优嫩芽",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_tea",
+      "relation": "susceptible_to",
+      "target": "dis_tea_hopper",
+      "confidence": 0.94,
+      "evidence": "茶小绿叶蝉刺吸嫩梢严重降低茶叶产量",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_fenghuang",
+      "relation": "related_variant",
+      "target": "crop_tea",
+      "confidence": 0.96,
+      "evidence": "凤凰单丛茶为潮州高山名优长尾茶树品种",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_fenghuang",
+      "relation": "susceptible_to",
+      "target": "dis_tea_blister",
+      "confidence": 0.95,
+      "evidence": "凤凰单丛产区高山云雾重，春季极易爆发茶饼病",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_banana",
+      "relation": "susceptible_to",
+      "target": "dis_panama",
+      "confidence": 0.97,
+      "evidence": "香蕉枯萎病TR4导致蕉园毁灭性绝收",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_tomato",
+      "relation": "susceptible_to",
+      "target": "dis_late_blight",
+      "confidence": 0.95,
+      "evidence": "设施番茄高湿低温期易急性暴发晚疫病",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_tomato",
+      "relation": "susceptible_to",
+      "target": "dis_gray_mold",
+      "confidence": 0.93,
+      "evidence": "温室结露期番茄花果易感灰霉病",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_pepper",
+      "relation": "susceptible_to",
+      "target": "dis_anthracnose",
+      "confidence": 0.94,
+      "evidence": "辣椒采收期高温高湿易发果面炭疽病",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_strawberry",
+      "relation": "susceptible_to",
+      "target": "dis_gray_mold",
+      "confidence": 0.95,
+      "evidence": "设施草莓花果期灰霉病发生频率极高",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_strawberry",
+      "relation": "susceptible_to",
+      "target": "dis_powdery",
+      "confidence": 0.94,
+      "evidence": "设施通风不足且昼夜温差大易发草莓白粉病",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "env_monsoon_mig",
+      "relation": "aggravated_by",
+      "target": "dis_faw",
+      "confidence": 0.96,
+      "evidence": "季风气流将草地贪夜蛾成虫自境外及华南向北逐代输送",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "env_acid_soil",
+      "relation": "aggravated_by",
+      "target": "dis_peanut_wilt",
+      "confidence": 0.95,
+      "evidence": "连作酸化黏重土壤极利于花生青枯病菌长期存活爆发",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "env_acid_soil",
+      "relation": "aggravated_by",
+      "target": "dis_panama",
+      "confidence": 0.96,
+      "evidence": "土壤连作酸化破坏根际菌群平衡加剧香蕉枯萎病TR4流行",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "env_mountain_fog",
+      "relation": "aggravated_by",
+      "target": "dis_tea_blister",
+      "confidence": 0.97,
+      "evidence": "高山多雾低照微气候是茶饼病爆发的关键驱动因子",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "env_greenhouse_cold_wet",
+      "relation": "aggravated_by",
+      "target": "dis_gray_mold",
+      "confidence": 0.96,
+      "evidence": "温室低温高湿结露极利于灰霉病孢子快速侵染花果",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "env_greenhouse_cold_wet",
+      "relation": "aggravated_by",
+      "target": "dis_late_blight",
+      "confidence": 0.95,
+      "evidence": "大棚低温高湿条件诱发番茄晚疫病短期内全棚蔓延",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "env_heatwave_dry",
+      "relation": "aggravated_by",
+      "target": "dis_drought",
+      "confidence": 0.98,
+      "evidence": "伏旱持续高温少雨直接造成农田重度水分亏缺胁迫",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "env_cold_snap",
+      "relation": "aggravated_by",
+      "target": "dis_cold",
+      "confidence": 0.97,
+      "evidence": "倒春寒低温冷潮引起热带亚热带果树与幼苗冷害",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "env_coastal_tide",
+      "relation": "aggravated_by",
+      "target": "dis_salinity",
+      "confidence": 0.96,
+      "evidence": "咸潮倒灌引发沿海农田耕层土壤盐分积聚胁迫",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "env_dry_warm",
+      "relation": "aggravated_by",
+      "target": "dis_powdery",
+      "confidence": 0.91,
+      "evidence": "温暖略干且昼夜温差大条件利于白粉病孢子传播",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_faw",
+      "relation": "exhibits",
+      "target": "sym_window_leaf",
+      "confidence": 0.97,
+      "evidence": "草地贪夜蛾啃食心叶形成典型半透明窗格与排孔",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_maize_blight",
+      "relation": "exhibits",
+      "target": "sym_spindle_spot",
+      "confidence": 0.89,
+      "evidence": "玉米大斑病在叶片形成大型长梭形青灰病斑",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_soy_rust",
+      "relation": "exhibits",
+      "target": "sym_rust_pustule",
+      "confidence": 0.97,
+      "evidence": "大豆锈病在叶背产生红褐色夏孢子粉堆",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_peanut_wilt",
+      "relation": "exhibits",
+      "target": "sym_vascular_brown",
+      "confidence": 0.96,
+      "evidence": "花生青枯病剖茎可见维管束褐变并挤出乳白菌脓",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_panama",
+      "relation": "exhibits",
+      "target": "sym_vascular_brown",
+      "confidence": 0.97,
+      "evidence": "香蕉枯萎病TR4导致假茎维管束红褐色坏死与老叶萎蔫",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_cane_smut",
+      "relation": "exhibits",
+      "target": "sym_black_whip",
+      "confidence": 0.98,
+      "evidence": "甘蔗黑穗病最典型特征为心叶抽出黑色长鞭状物",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_tea_blister",
+      "relation": "exhibits",
+      "target": "sym_blister_leaf",
+      "confidence": 0.97,
+      "evidence": "茶饼病使嫩叶形成半透明凹陷凸起水泡状病斑",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_tea_hopper",
+      "relation": "exhibits",
+      "target": "sym_edge_blight",
+      "confidence": 0.91,
+      "evidence": "茶小绿叶蝉刺吸造成茶梢叶缘焦枯卷曲",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_late_blight",
+      "relation": "exhibits",
+      "target": "sym_water_lesion",
+      "confidence": 0.96,
+      "evidence": "番茄晚疫病表现为叶缘暗绿水渍状大斑并快速褐腐",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_gray_mold",
+      "relation": "exhibits",
+      "target": "sym_gray_mold_layer",
+      "confidence": 0.98,
+      "evidence": "设施灰霉病在花果腐烂处密生鼠灰色绒毛状霉层",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_anthracnose",
+      "relation": "exhibits",
+      "target": "sym_concentric_rot",
+      "confidence": 0.97,
+      "evidence": "炭疽病在果面形成凹陷同心轮纹褐斑与粉红孢子团",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_powdery",
+      "relation": "exhibits",
+      "target": "sym_white_powder",
+      "confidence": 0.98,
+      "evidence": "白粉病导致叶片覆盖明显白色粉状菌丝层",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_drought",
+      "relation": "exhibits",
+      "target": "sym_ndvi_drop",
+      "confidence": 0.97,
+      "evidence": "重度干旱胁迫表现为冠层NDVI骤降与热红外叶温显著升高",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_cold",
+      "relation": "exhibits",
+      "target": "sym_ndvi_drop",
+      "confidence": 0.9,
+      "evidence": "低温冷害损伤叶绿体导致光合效率与植被指数下降",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_salinity",
+      "relation": "exhibits",
+      "target": "sym_ndvi_drop",
+      "confidence": 0.91,
+      "evidence": "盐渍化胁迫抑制根系吸水导致冠层萎蔫与NDVI下跌",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_faw",
+      "relation": "detected_by",
+      "target": "sen_trap_cam",
+      "confidence": 0.96,
+      "evidence": "智能虫情测报诱捕相机对草地贪夜蛾成虫识别准确率高",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_maize_blight",
+      "relation": "detected_by",
+      "target": "sen_multispec_uav",
+      "confidence": 0.91,
+      "evidence": "多光谱无人机可快速测绘玉米大斑病连片发病区域",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_soy_rust",
+      "relation": "detected_by",
+      "target": "sen_spore_trap",
+      "confidence": 0.93,
+      "evidence": "全自动孢子捕捉仪可早期截获气传大豆锈病夏孢子",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_peanut_wilt",
+      "relation": "detected_by",
+      "target": "sen_soil_iot",
+      "confidence": 0.92,
+      "evidence": "土壤温湿度pH传感节点监测酸化积水风险预警青枯病",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_panama",
+      "relation": "detected_by",
+      "target": "sen_hyperspec",
+      "confidence": 0.95,
+      "evidence": "高光谱成像仪可提前识别香蕉枯萎病TR4早期叶片光谱异常",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_cane_smut",
+      "relation": "detected_by",
+      "target": "sen_multispec_uav",
+      "confidence": 0.91,
+      "evidence": "无人机巡田可快速定位甘蔗黑穗病黑色鞭状病株",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_tea_blister",
+      "relation": "detected_by",
+      "target": "sen_micro_weather",
+      "confidence": 0.93,
+      "evidence": "高山茶园小气候气象站监测连雾高湿预警茶饼病窗口",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_tea_blister",
+      "relation": "detected_by",
+      "target": "sen_rgb_macro",
+      "confidence": 0.92,
+      "evidence": "高清RGB终端识别茶树嫩叶半透明凸起水泡病斑",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_tea_hopper",
+      "relation": "detected_by",
+      "target": "sen_acoustic_trap",
+      "confidence": 0.89,
+      "evidence": "微声学传感节点监测叶蝉群体活动频段特征",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_late_blight",
+      "relation": "detected_by",
+      "target": "sen_greenhouse_cam",
+      "confidence": 0.95,
+      "evidence": "设施轨道双光相机高频巡检番茄晚疫病暗绿水渍病斑",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_gray_mold",
+      "relation": "detected_by",
+      "target": "sen_greenhouse_cam",
+      "confidence": 0.96,
+      "evidence": "轨道巡检双光相机结合棚内温湿数据实现灰霉病早检",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_anthracnose",
+      "relation": "detected_by",
+      "target": "sen_rgb_macro",
+      "confidence": 0.94,
+      "evidence": "高清RGB图像可精准提取炭疽病同心轮纹纹理特征",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_powdery",
+      "relation": "detected_by",
+      "target": "sen_greenhouse_cam",
+      "confidence": 0.94,
+      "evidence": "设施巡检相机结合可见光纹理识别草莓白粉病菌丝",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_drought",
+      "relation": "detected_by",
+      "target": "sen_thermal_ir",
+      "confidence": 0.97,
+      "evidence": "热红外测温成像仪计算作物水分胁迫指数CWSI灵敏捕捉旱情",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_drought",
+      "relation": "detected_by",
+      "target": "sen_satellite_s2",
+      "confidence": 0.93,
+      "evidence": "Sentinel-2卫星遥感提供区域尺度干旱NDVI动态监测",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_cold",
+      "relation": "detected_by",
+      "target": "sen_chlorophyll_fluo",
+      "confidence": 0.95,
+      "evidence": "叶绿素荧光成像仪通过Fv/Fm值早期定量诊断低温冷害",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_salinity",
+      "relation": "detected_by",
+      "target": "sen_soil_iot",
+      "confidence": 0.96,
+      "evidence": "土壤EC电导率传感节点实时监测咸潮倒灌返盐程度",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_salinity",
+      "relation": "detected_by",
+      "target": "sen_chlorophyll_fluo",
+      "confidence": 0.9,
+      "evidence": "叶绿素荧光成像监测盐碱胁迫引起的叶绿体光抑制",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_faw",
+      "relation": "recommends",
+      "target": "trt_bt_biopest",
+      "confidence": 0.96,
+      "evidence": "草地贪夜蛾低龄幼虫期采用Bt生物农药心叶靶向喷施安全高效",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_maize_blight",
+      "relation": "recommends",
+      "target": "trt_pyraclostrobin",
+      "confidence": 0.91,
+      "evidence": "玉米大斑病发病初期喷施吡唑醚菌酯控制病斑扩展",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_soy_rust",
+      "relation": "recommends",
+      "target": "trt_tebuconazole",
+      "confidence": 0.94,
+      "evidence": "大豆锈病始见孢子堆时喷施戊唑醇可有效保叶稳产",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_peanut_wilt",
+      "relation": "recommends",
+      "target": "trt_soil_biocontrol",
+      "confidence": 0.95,
+      "evidence": "调高酸性土壤pH并灌施木霉/枯草芽孢杆菌压低青枯菌基数",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_panama",
+      "relation": "recommends",
+      "target": "trt_resistant_breed",
+      "confidence": 0.96,
+      "evidence": "香蕉枯萎病TR4核心防治依赖抗病组培新品种轮换与土壤调酸生防",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_panama",
+      "relation": "recommends",
+      "target": "trt_soil_biocontrol",
+      "confidence": 0.92,
+      "evidence": "生防木霉菌灌根与调酸可显著延缓蕉园TR4侵染进程",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_cane_smut",
+      "relation": "recommends",
+      "target": "trt_hot_cane_seed",
+      "confidence": 0.96,
+      "evidence": "52℃温汤浸种消毒结合无病蔗种繁育可源头阻断甘蔗黑穗病",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_tea_blister",
+      "relation": "recommends",
+      "target": "trt_tea_shade_pick",
+      "confidence": 0.96,
+      "evidence": "高山茶园采用分批嫩采病梢与修剪通风降湿绿色控防茶饼病",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_tea_hopper",
+      "relation": "recommends",
+      "target": "trt_pheromone_trap",
+      "confidence": 0.9,
+      "evidence": "茶园优先采用色板诱杀与天敌生防降低农残风险",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_late_blight",
+      "relation": "recommends",
+      "target": "trt_greenhouse_vent",
+      "confidence": 0.93,
+      "evidence": "智能除湿通风降低棚内结露时间可显著遏制番茄晚疫病爆发",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_late_blight",
+      "relation": "recommends",
+      "target": "trt_pyraclostrobin",
+      "confidence": 0.92,
+      "evidence": "番茄晚疫病初期结合除湿喷施保护性杀菌剂控制蔓延",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_gray_mold",
+      "relation": "recommends",
+      "target": "trt_greenhouse_vent",
+      "confidence": 0.96,
+      "evidence": "温室夜间智能除湿控湿是防控设施灰霉病的首要物理措施",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_anthracnose",
+      "relation": "recommends",
+      "target": "trt_pyraclostrobin",
+      "confidence": 0.94,
+      "evidence": "炭疽病预防期喷施吡唑醚菌酯并配合清园剪病果效果显著",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_powdery",
+      "relation": "recommends",
+      "target": "trt_sulfur_bio",
+      "confidence": 0.95,
+      "evidence": "设施草莓采用微量硫磺熏蒸结合枯草芽孢杆菌绿色抑制白粉病",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_drought",
+      "relation": "recommends",
+      "target": "trt_precision_drip",
+      "confidence": 0.97,
+      "evidence": "精准滴灌水肥一体化依据CWSI与土壤含水率闭环补水抗旱",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_cold",
+      "relation": "recommends",
+      "target": "trt_frost_fan",
+      "confidence": 0.96,
+      "evidence": "寒潮预警下启用防霜风机与树冠微喷成冰放热可有效减灾",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_salinity",
+      "relation": "recommends",
+      "target": "trt_salt_leach",
+      "confidence": 0.96,
+      "evidence": "暗管排盐淡水洗碱配合耐盐菌肥可快速恢复盐渍化农田耕性",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sym_spindle_spot",
+      "relation": "detected_by",
+      "target": "sen_rgb_macro",
+      "confidence": 0.93,
+      "evidence": "叶片梭形病斑可通过高清RGB图像精准捕获形态特征",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sym_neck_rot",
+      "relation": "detected_by",
+      "target": "sen_multispec_uav",
+      "confidence": 0.92,
+      "evidence": "穗颈发黑引发的白穗在多光谱无人机航拍中呈现明显反射异常",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sym_mottle_yellow",
+      "relation": "detected_by",
+      "target": "sen_hyperspec",
+      "confidence": 0.96,
+      "evidence": "叶片不对称斑驳黄化可由高光谱成像仪精细区分缺素与黄龙病",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sym_crater_spot",
+      "relation": "detected_by",
+      "target": "sen_rgb_macro",
+      "confidence": 0.94,
+      "evidence": "火山口状木栓化病斑经显微RGB采集后易于分割定位",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sym_window_leaf",
+      "relation": "detected_by",
+      "target": "sen_multispec_uav",
+      "confidence": 0.9,
+      "evidence": "心叶窗格食孔在低空无人机RGB/多光谱巡田中清晰可见",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sym_ndvi_drop",
+      "relation": "detected_by",
+      "target": "sen_thermal_ir",
+      "confidence": 0.95,
+      "evidence": "冠层NDVI骤降伴叶温升高由热红外与多光谱协同监测",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sym_gray_mold_layer",
+      "relation": "detected_by",
+      "target": "sen_greenhouse_cam",
+      "confidence": 0.95,
+      "evidence": "设施轨道双光相机可自动识别花果灰色绒毛霉层",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sym_blister_leaf",
+      "relation": "detected_by",
+      "target": "sen_rgb_macro",
+      "confidence": 0.93,
+      "evidence": "茶树嫩叶半透明凸起水泡斑适合高清RGB近距成像采集",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sym_smut_ball",
+      "relation": "detected_by",
+      "target": "sen_rgb_macro",
+      "confidence": 0.93,
+      "evidence": "稻穗墨绿色菌球在高清可见光图像中具有高颜色对比度",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sym_rust_pustule",
+      "relation": "detected_by",
+      "target": "sen_spore_trap",
+      "confidence": 0.91,
+      "evidence": "夏孢子粉堆释放大量气传孢子可由孢子捕捉仪连续截获",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sen_multispec_uav",
+      "relation": "processed_by",
+      "target": "ai_unet_seg",
+      "confidence": 0.94,
+      "evidence": "多光谱航拍影像经轻量化U-Net分割病害区域并生成变量处方图",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sen_multispec_uav",
+      "relation": "processed_by",
+      "target": "ai_vit_spec",
+      "confidence": 0.92,
+      "evidence": "多光谱红边波段特征输入空谱融合ViT提升冠层胁迫分级精度",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sen_hyperspec",
+      "relation": "processed_by",
+      "target": "ai_vit_spec",
+      "confidence": 0.97,
+      "evidence": "数百波段高光谱数据最适配空谱融合ViT视觉Transformer解析",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sen_hyperspec",
+      "relation": "processed_by",
+      "target": "ai_fewshot_cal",
+      "confidence": 0.93,
+      "evidence": "高光谱样本采集成本高，结合小样本分布校准可显著缓解特征偏移",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sen_thermal_ir",
+      "relation": "processed_by",
+      "target": "ai_pinn_water",
+      "confidence": 0.95,
+      "evidence": "热红外冠层温度结合物理信息神经网络PINN精准反演作物水分胁迫",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sen_rgb_macro",
+      "relation": "processed_by",
+      "target": "ai_resnet12",
+      "confidence": 0.96,
+      "evidence": "小样本细粒度病斑RGB图像采用轻量ResNet-12主干提取判别表征",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sen_rgb_macro",
+      "relation": "processed_by",
+      "target": "ai_yolov8",
+      "confidence": 0.94,
+      "evidence": "高清RGB田间图像经YOLOv8实现多病斑与微小虫体实时目标检测",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sen_trap_cam",
+      "relation": "processed_by",
+      "target": "ai_yolov8",
+      "confidence": 0.97,
+      "evidence": "虫情测报诱捕相机图像通过YOLOv8实现害虫自动定位与精准计数",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sen_soil_iot",
+      "relation": "processed_by",
+      "target": "ai_lstm_ts",
+      "confidence": 0.95,
+      "evidence": "连续土壤温湿度EC时序流经BiLSTM-Transformer预测病害与盐渍风险",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sen_micro_weather",
+      "relation": "processed_by",
+      "target": "ai_lstm_ts",
+      "confidence": 0.96,
+      "evidence": "田间小气候气象时序数据驱动时序注意力网络预报病虫害发生概率",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sen_satellite_s2",
+      "relation": "processed_by",
+      "target": "ai_unet_seg",
+      "confidence": 0.93,
+      "evidence": "Sentinel-2宽幅遥感影像经U-Net提取县域受旱与受灾面积分布",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sen_acoustic_trap",
+      "relation": "processed_by",
+      "target": "ai_audio_cnn",
+      "confidence": 0.96,
+      "evidence": "害虫声学振翅信号转为梅尔频谱后由轻量Audio-CNN分类识别",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sen_chlorophyll_fluo",
+      "relation": "processed_by",
+      "target": "ai_resnet12",
+      "confidence": 0.92,
+      "evidence": "叶绿素荧光空间分布图采用小样本ResNet-12评估早期生理冷害等级",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sen_spore_trap",
+      "relation": "processed_by",
+      "target": "ai_yolov8",
+      "confidence": 0.95,
+      "evidence": "孢子捕捉仪显微玻片图像经YOLOv8自动检测并计数稻瘟/锈病孢子",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sen_lidar_uav",
+      "relation": "processed_by",
+      "target": "ai_aco_route",
+      "confidence": 0.94,
+      "evidence": "机载LiDAR重建果树三维冠层并由蚁群算法ACO优化变量飞防航线",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sen_gas_enose",
+      "relation": "processed_by",
+      "target": "ai_lstm_ts",
+      "confidence": 0.92,
+      "evidence": "电子鼻多通道VOC响应时序曲线由时序注意力网络识别病株指纹",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sen_greenhouse_cam",
+      "relation": "processed_by",
+      "target": "ai_yolov8",
+      "confidence": 0.95,
+      "evidence": "设施轨道双光相机实时回传画面由YOLOv8定位灰霉与晚疫病灶",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sen_greenhouse_cam",
+      "relation": "processed_by",
+      "target": "ai_sarb_blending",
+      "confidence": 0.9,
+      "evidence": "温室多病害并发部分标注图像可采用SARB语义混合框架补全标签",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "ai_resnet12",
+      "relation": "optimized_by",
+      "target": "ai_fewshot_cal",
+      "confidence": 0.97,
+      "evidence": "轻量ResNet-12在小样本罕见病害场景下通过分布校准DC抑制特征偏移",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "ai_resnet12",
+      "relation": "optimized_by",
+      "target": "ai_supcon",
+      "confidence": 0.94,
+      "evidence": "监督对比学习SupCon拉近同类病斑特征，提升ResNet-12类间边界清晰度",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "ai_sarb_blending",
+      "relation": "optimized_by",
+      "target": "ai_gmm_proto",
+      "confidence": 0.95,
+      "evidence": "SARB框架引入高斯混合模型GMM多原型捕捉非球形高维语义分布",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "ai_sarb_blending",
+      "relation": "optimized_by",
+      "target": "ai_supcon",
+      "confidence": 0.94,
+      "evidence": "SARB结合Partial SupCon构建紧致表征基座提升多标签识别mAP",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "ai_yolov8",
+      "relation": "optimized_by",
+      "target": "ai_quant_int8",
+      "confidence": 0.96,
+      "evidence": "YOLOv8经INT8量化剪枝后推理延迟大幅下降以适配田间边缘算力",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "ai_vit_spec",
+      "relation": "optimized_by",
+      "target": "ai_fewshot_cal",
+      "confidence": 0.93,
+      "evidence": "高光谱ViT引入小样本分布校准显著提升长尾罕见品种识别稳定性",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "ai_hybrid_search",
+      "relation": "optimized_by",
+      "target": "ai_ga_opt",
+      "confidence": 0.97,
+      "evidence": "遗传算法GA自动进化A*+MCTS混合搜索的语义、结构与置信度联合权重",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "ai_hybrid_search",
+      "relation": "optimized_by",
+      "target": "ai_fewshot_cal",
+      "confidence": 0.96,
+      "evidence": "分布校准模块DC校准知识图谱长尾实体嵌入以提升多跳检索召回",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "ai_hybrid_search",
+      "relation": "optimized_by",
+      "target": "ai_contrastive_rag",
+      "confidence": 0.98,
+      "evidence": "对比式检索增强模块通过正负证据边际校验阻断多跳推理幻觉",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "ai_hybrid_search",
+      "relation": "optimized_by",
+      "target": "ai_llm_guide",
+      "confidence": 0.95,
+      "evidence": "大模型语义引导辅助候选路径语义重排并输出证据忠实的农技解释",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "ai_astar",
+      "relation": "related_variant",
+      "target": "ai_hybrid_search",
+      "confidence": 0.96,
+      "evidence": "A*确定性启发式搜索构成混合多跳推理引擎的高精度主干阶段",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "ai_mcts",
+      "relation": "related_variant",
+      "target": "ai_hybrid_search",
+      "confidence": 0.96,
+      "evidence": "UCT-MCTS探索机制补足A*在稀疏长尾多跳子图上的路径覆盖能力",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "ai_gnn_kg",
+      "relation": "optimized_by",
+      "target": "ai_fewshot_cal",
+      "confidence": 0.93,
+      "evidence": "R-GCN结构聚合与小样本分布校准协同增强长尾实体语义表达",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "ai_resnet12",
+      "relation": "deployed_on",
+      "target": "dep_jetson_orin",
+      "confidence": 0.96,
+      "evidence": "轻量ResNet-12部署于Jetson Orin Nano边缘盒实现离线低延迟病害识别",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "ai_yolov8",
+      "relation": "deployed_on",
+      "target": "dep_jetson_orin",
+      "confidence": 0.97,
+      "evidence": "YOLOv8经TensorRT加速部署于Jetson Orin Nano处理实时视频流",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "ai_quant_int8",
+      "relation": "deployed_on",
+      "target": "dep_rpi_node",
+      "confidence": 0.95,
+      "evidence": "INT8量化压缩模型可稳定运行于太阳能供电的树莓派5田间节点",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "ai_audio_cnn",
+      "relation": "deployed_on",
+      "target": "dep_rpi_node",
+      "confidence": 0.94,
+      "evidence": "轻量梅尔频谱Audio-CNN直接运行于树莓派5低功耗虫情节点",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "ai_vit_spec",
+      "relation": "deployed_on",
+      "target": "dep_breeding_lab",
+      "confidence": 0.94,
+      "evidence": "高光谱空谱ViT部署于分子育种表型分析工作站开展早期抗病筛选",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "ai_vit_spec",
+      "relation": "deployed_on",
+      "target": "dep_orchard_cloud",
+      "confidence": 0.93,
+      "evidence": "高光谱黄龙病诊断模型部署于岭南智慧果园云边协同平台",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "ai_unet_seg",
+      "relation": "deployed_on",
+      "target": "dep_sat_gis",
+      "confidence": 0.93,
+      "evidence": "遥感U-Net分割模型运行于县域农情GIS监测中心输出灾情专题图",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "ai_aco_route",
+      "relation": "deployed_on",
+      "target": "dep_uav_spray",
+      "confidence": 0.96,
+      "evidence": "蚁群算法ACO生成的最优航线直接下发至植保无人机终端执行变量喷洒",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "ai_pso_ctrl",
+      "relation": "deployed_on",
+      "target": "dep_aqua_valve",
+      "confidence": 0.95,
+      "evidence": "粒子群算法PSO整定的水肥策略控制无线太阳能智能水肥电磁阀阵列",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "ai_pinn_water",
+      "relation": "deployed_on",
+      "target": "dep_digital_twin",
+      "confidence": 0.95,
+      "evidence": "PINN物理信息蒸散模型集成于智慧农田数字孪生平台闭环推演旱情",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "ai_lstm_ts",
+      "relation": "deployed_on",
+      "target": "dep_lora_gateway",
+      "confidence": 0.93,
+      "evidence": "轻量时序预测模型部署在广域LoRaWAN边缘网关进行本地风险预警",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "ai_hybrid_search",
+      "relation": "deployed_on",
+      "target": "dep_digital_twin",
+      "confidence": 0.97,
+      "evidence": "混合多跳知识推理引擎部署于农田数字孪生决策平台支撑复杂农情问答",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "ai_hybrid_search",
+      "relation": "deployed_on",
+      "target": "dep_mobile_app",
+      "confidence": 0.95,
+      "evidence": "多跳推理引擎通过REST接口赋能农技专家移动助手输出证据化处方",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "ai_contrastive_rag",
+      "relation": "deployed_on",
+      "target": "dep_mobile_app",
+      "confidence": 0.96,
+      "evidence": "对比式幻觉拦截机制保障基层农技移动助手不输出错误施药建议",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "trt_tricyclazole",
+      "relation": "deployed_on",
+      "target": "dep_uav_spray",
+      "confidence": 0.96,
+      "evidence": "三环唑变量处方图直接由智能飞防植保无人机精准喷洒",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "trt_tricyclazole",
+      "relation": "optimized_by",
+      "target": "ai_aco_route",
+      "confidence": 0.93,
+      "evidence": "飞防喷雾作业由蚁群算法ACO规划最短低重喷航线",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "trt_bactericide",
+      "relation": "deployed_on",
+      "target": "dep_uav_spray",
+      "confidence": 0.91,
+      "evidence": "台风后大面积稻田铜制剂应急喷施依托植保无人机高效完成",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "trt_validamycin",
+      "relation": "deployed_on",
+      "target": "dep_uav_spray",
+      "confidence": 0.92,
+      "evidence": "井冈霉素基部穿透变量喷施由植保无人机按处方执行",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "trt_thiamethoxam",
+      "relation": "deployed_on",
+      "target": "dep_uav_spray",
+      "confidence": 0.93,
+      "evidence": "褐飞虱靶向施药依托高下压风场植保无人机穿透稻丛基部",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "trt_tebuconazole",
+      "relation": "deployed_on",
+      "target": "dep_uav_spray",
+      "confidence": 0.94,
+      "evidence": "水稻破口前戊唑醇窗口期飞防由植保无人机集中抢时作业",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "trt_pyraclostrobin",
+      "relation": "deployed_on",
+      "target": "dep_orchard_cloud",
+      "confidence": 0.93,
+      "evidence": "果园雨前保护性喷施任务通过岭南智慧果园云边平台派发执行",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "trt_pheromone_trap",
+      "relation": "deployed_on",
+      "target": "dep_orchard_cloud",
+      "confidence": 0.93,
+      "evidence": "性诱监测与天敌释放计划纳入岭南智慧果园绿色防控调度系统",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "trt_hlb_eradicate",
+      "relation": "deployed_on",
+      "target": "dep_orchard_cloud",
+      "confidence": 0.96,
+      "evidence": "黄龙病树定位建档与木虱统防派单由智慧果园云边协同平台闭环监管",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "trt_canker_prune",
+      "relation": "deployed_on",
+      "target": "dep_mobile_app",
+      "confidence": 0.92,
+      "evidence": "溃疡病修剪与保护指南经农技移动助手精准推送给柚农执行",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "trt_bt_biopest",
+      "relation": "deployed_on",
+      "target": "dep_uav_spray",
+      "confidence": 0.94,
+      "evidence": "玉米喇叭口期Bt生物农药喷施由植保无人机夜间低空作业完成",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "trt_soil_biocontrol",
+      "relation": "deployed_on",
+      "target": "dep_aqua_valve",
+      "confidence": 0.93,
+      "evidence": "生防木霉菌剂与调酸肥液可通过智能水肥阀组精准滴灌入根区",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "trt_resistant_breed",
+      "relation": "deployed_on",
+      "target": "dep_breeding_lab",
+      "confidence": 0.95,
+      "evidence": "抗病基因品种选育与脱毒检测依托分子育种智能表型工作站推进",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "trt_greenhouse_vent",
+      "relation": "deployed_on",
+      "target": "dep_greenhouse_plc",
+      "confidence": 0.98,
+      "evidence": "温室智能除湿通风策略由设施PLC环控联动控制器自动闭环执行",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "trt_precision_drip",
+      "relation": "optimized_by",
+      "target": "ai_pso_ctrl",
+      "confidence": 0.95,
+      "evidence": "精准滴灌水肥参数由粒子群算法PSO动态寻优降低水肥浪费",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "trt_precision_drip",
+      "relation": "deployed_on",
+      "target": "dep_aqua_valve",
+      "confidence": 0.97,
+      "evidence": "水肥一体化控制处方下发至无线太阳能智能水肥电磁阀阵列执行",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "trt_frost_fan",
+      "relation": "deployed_on",
+      "target": "dep_orchard_cloud",
+      "confidence": 0.94,
+      "evidence": "寒潮防霜风机与微喷设备接入智慧果园云边平台自动联动启停",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "trt_salt_leach",
+      "relation": "deployed_on",
+      "target": "dep_aqua_valve",
+      "confidence": 0.93,
+      "evidence": "暗管排盐洗碱周期控制依托智能水肥灌溉阀组与EC节点闭环联动",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "trt_tea_shade_pick",
+      "relation": "deployed_on",
+      "target": "dep_mobile_app",
+      "confidence": 0.92,
+      "evidence": "高山茶园嫩采通风农事建议通过农技移动助手推送茶农",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "trt_mite_predator",
+      "relation": "deployed_on",
+      "target": "dep_orchard_cloud",
+      "confidence": 0.92,
+      "evidence": "捕食螨投放点位与周期由智慧果园平台结合红蜘蛛热力图调度",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "trt_sulfur_bio",
+      "relation": "deployed_on",
+      "target": "dep_greenhouse_plc",
+      "confidence": 0.94,
+      "evidence": "温室夜间微量硫磺熏蒸器由设施PLC控制器定时安全启停",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "trt_hot_cane_seed",
+      "relation": "deployed_on",
+      "target": "dep_breeding_lab",
+      "confidence": 0.92,
+      "evidence": "甘蔗温汤浸种消毒与无病种茎繁育在育种表型基地标准化实施",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sym_spindle_spot",
+      "relation": "related_variant",
+      "target": "dis_blast",
+      "confidence": 0.95,
+      "evidence": "梭形灰白病斑高度指向水稻稻瘟病叶瘟",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sym_neck_rot",
+      "relation": "related_variant",
+      "target": "dis_blast",
+      "confidence": 0.97,
+      "evidence": "穗颈发黑折断白穗是水稻穗颈瘟的标志性诊断依据",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sym_edge_blight",
+      "relation": "related_variant",
+      "target": "dis_blight",
+      "confidence": 0.94,
+      "evidence": "叶缘波纹状黄化焦枯伴菌脓指向水稻白叶枯病",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sym_cloud_sheath",
+      "relation": "related_variant",
+      "target": "dis_sheath",
+      "confidence": 0.96,
+      "evidence": "叶鞘云纹状水渍斑是稻纹枯病的直接诊断特征",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sym_hopperburn",
+      "relation": "related_variant",
+      "target": "dis_bph",
+      "confidence": 0.97,
+      "evidence": "稻丛基部冒穿倒伏直接指向褐飞虱重度为害",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sym_smut_ball",
+      "relation": "related_variant",
+      "target": "dis_false_smut",
+      "confidence": 0.98,
+      "evidence": "谷粒膨大墨绿色菌球为稻曲病特异性表型",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sym_fruit_brown",
+      "relation": "related_variant",
+      "target": "dis_downy",
+      "confidence": 0.97,
+      "evidence": "荔枝果皮水渍褐变覆白霜直接确诊霜疫霉病",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sym_fruit_hole",
+      "relation": "related_variant",
+      "target": "dis_borer",
+      "confidence": 0.96,
+      "evidence": "果蒂蛀孔虫粪落果是荔枝蒂蛀虫核心识别特征",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sym_mottle_yellow",
+      "relation": "related_variant",
+      "target": "dis_hlb",
+      "confidence": 0.98,
+      "evidence": "叶片不对称斑驳黄化与红鼻子果是柑橘黄龙病确诊指征",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sym_crater_spot",
+      "relation": "related_variant",
+      "target": "dis_canker",
+      "confidence": 0.97,
+      "evidence": "火山口状木栓化隆起斑为柑橘溃疡病典型症状",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sym_window_leaf",
+      "relation": "related_variant",
+      "target": "dis_faw",
+      "confidence": 0.96,
+      "evidence": "玉米心叶半透明窗格排孔高度指向草地贪夜蛾取食",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sym_black_whip",
+      "relation": "related_variant",
+      "target": "dis_cane_smut",
+      "confidence": 0.98,
+      "evidence": "甘蔗心叶抽出黑色长鞭状物是甘蔗黑穗病唯一特征",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sym_blister_leaf",
+      "relation": "related_variant",
+      "target": "dis_tea_blister",
+      "confidence": 0.97,
+      "evidence": "茶树嫩叶半透明凸起水泡斑确诊茶饼病",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sym_gray_mold_layer",
+      "relation": "related_variant",
+      "target": "dis_gray_mold",
+      "confidence": 0.97,
+      "evidence": "花果腐烂密生鼠灰色霉层直接确诊设施灰霉病",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sym_concentric_rot",
+      "relation": "related_variant",
+      "target": "dis_anthracnose",
+      "confidence": 0.96,
+      "evidence": "果面凹陷同心轮纹斑指向果蔬炭疽病",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sym_witches_cluster",
+      "relation": "related_variant",
+      "target": "dis_witches_broom",
+      "confidence": 0.98,
+      "evidence": "龙眼嫩梢扫帚状丛枝畸形为龙眼鬼帚病特异性表现",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sym_white_powder",
+      "relation": "related_variant",
+      "target": "dis_powdery",
+      "confidence": 0.97,
+      "evidence": "叶面白色粉状菌丝覆盖直接指向白粉病",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sym_rust_pustule",
+      "relation": "related_variant",
+      "target": "dis_soy_rust",
+      "confidence": 0.97,
+      "evidence": "大豆叶背红褐色夏孢子粉堆确诊大豆锈病",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sym_water_lesion",
+      "relation": "related_variant",
+      "target": "dis_late_blight",
+      "confidence": 0.96,
+      "evidence": "叶缘暗绿水渍状快速焦枯是番茄晚疫病典型表型",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sym_leaf_pale",
+      "relation": "related_variant",
+      "target": "dis_citrus_mite",
+      "confidence": 0.95,
+      "evidence": "叶片失绿灰白针尖斑点指向柑橘红蜘蛛刺吸危害",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_hlb",
+      "relation": "conflicts_with",
+      "target": "trt_tricyclazole",
+      "confidence": 0.95,
+      "evidence": "冲突约束：三环唑仅针对稻瘟真菌，对细菌性柑橘黄龙病完全无效且严禁误推",
+      "is_distractor": false,
+      "is_conflict": true
+    },
+    {
+      "source": "dis_witches_broom",
+      "relation": "conflicts_with",
+      "target": "trt_bactericide",
+      "confidence": 0.95,
+      "evidence": "冲突约束：龙眼鬼帚病为病毒病，常规细菌杀菌剂无效，严禁错误推荐化学治菌药",
+      "is_distractor": false,
+      "is_conflict": true
+    },
+    {
+      "source": "dis_blight",
+      "relation": "conflicts_with",
+      "target": "trt_tricyclazole",
+      "confidence": 0.94,
+      "evidence": "冲突约束：白叶枯为细菌病害，使用真菌药三环唑无法阻断侵染",
+      "is_distractor": false,
+      "is_conflict": true
+    },
+    {
+      "source": "dis_blast",
+      "relation": "conflicts_with",
+      "target": "trt_bt_biopest",
+      "confidence": 0.94,
+      "evidence": "冲突约束：Bt生物农药仅作用于鳞翅目害虫，对稻瘟真菌病害无效",
+      "is_distractor": false,
+      "is_conflict": true
+    },
+    {
+      "source": "dis_faw",
+      "relation": "conflicts_with",
+      "target": "trt_validamycin",
+      "confidence": 0.94,
+      "evidence": "冲突约束：井冈霉素为农用抗真菌抗生素，无法防治草地贪夜蛾虫害",
+      "is_distractor": false,
+      "is_conflict": true
+    },
+    {
+      "source": "dis_panama",
+      "relation": "conflicts_with",
+      "target": "trt_sulfur_bio",
+      "confidence": 0.94,
+      "evidence": "冲突约束：叶面硫磺熏蒸无法作用于土传维管束香蕉枯萎病TR4",
+      "is_distractor": false,
+      "is_conflict": true
+    },
+    {
+      "source": "dis_drought",
+      "relation": "conflicts_with",
+      "target": "trt_bactericide",
+      "confidence": 0.93,
+      "evidence": "冲突约束：重度干旱属非生物水分胁迫，喷施杀菌剂不能缓解旱情",
+      "is_distractor": false,
+      "is_conflict": true
+    },
+    {
+      "source": "dis_cold",
+      "relation": "conflicts_with",
+      "target": "trt_thiamethoxam",
+      "confidence": 0.93,
+      "evidence": "冲突约束：低温冷害为非生物冻害，施用杀虫剂属于典型幻觉误导",
+      "is_distractor": false,
+      "is_conflict": true
+    },
+    {
+      "source": "crop_rice",
+      "relation": "recommends",
+      "target": "trt_hlb_eradicate",
+      "confidence": 0.24,
+      "evidence": "噪声误抽三元组：泛农业文本共现导致的跨物种错误边",
+      "is_distractor": true,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_citrus",
+      "relation": "recommends",
+      "target": "trt_tricyclazole",
+      "confidence": 0.22,
+      "evidence": "噪声误抽三元组：柑橘与水稻杀菌剂文本共现伪边",
+      "is_distractor": true,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_litchi",
+      "relation": "recommends",
+      "target": "trt_salt_leach",
+      "confidence": 0.25,
+      "evidence": "噪声误抽三元组：华南区域文本共现产生的低置信无关边",
+      "is_distractor": true,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_maize",
+      "relation": "recommends",
+      "target": "trt_frost_fan",
+      "confidence": 0.21,
+      "evidence": "噪声误抽三元组：气象灾害文档混抽产生的伪快捷边",
+      "is_distractor": true,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_tomato",
+      "relation": "recommends",
+      "target": "trt_hot_cane_seed",
+      "confidence": 0.2,
+      "evidence": "噪声误抽三元组：种子处理段落跨作物误连伪边",
+      "is_distractor": true,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_tea",
+      "relation": "recommends",
+      "target": "trt_thiamethoxam",
+      "confidence": 0.26,
+      "evidence": "噪声误抽三元组：茶园高农残禁忌化学药剂误抽伪边",
+      "is_distractor": true,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_longan",
+      "relation": "recommends",
+      "target": "trt_bactericide",
+      "confidence": 0.23,
+      "evidence": "噪声误抽三元组：病毒病误连细菌杀菌剂伪边",
+      "is_distractor": true,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_banana",
+      "relation": "recommends",
+      "target": "trt_sulfur_bio",
+      "confidence": 0.21,
+      "evidence": "噪声误抽三元组：设施草莓白粉防治误连至香蕉枯萎",
+      "is_distractor": true,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_hlb",
+      "relation": "recommends",
+      "target": "trt_tricyclazole",
+      "confidence": 0.23,
+      "evidence": "噪声误抽三元组：黄龙病误连真菌药三环唑（与领域知识冲突）",
+      "is_distractor": true,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_witches_broom",
+      "relation": "recommends",
+      "target": "trt_bactericide",
+      "confidence": 0.24,
+      "evidence": "噪声误抽三元组：龙眼鬼帚病误连噻菌铜（与领域知识冲突）",
+      "is_distractor": true,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_blast",
+      "relation": "recommends",
+      "target": "trt_bt_biopest",
+      "confidence": 0.22,
+      "evidence": "噪声误抽三元组：稻瘟病误连Bt杀虫剂（与领域知识冲突）",
+      "is_distractor": true,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_faw",
+      "relation": "recommends",
+      "target": "trt_validamycin",
+      "confidence": 0.23,
+      "evidence": "噪声误抽三元组：草地贪夜蛾误连井冈霉素（与领域知识冲突）",
+      "is_distractor": true,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_drought",
+      "relation": "recommends",
+      "target": "trt_bactericide",
+      "confidence": 0.21,
+      "evidence": "噪声误抽三元组：干旱胁迫误连杀菌剂（与领域知识冲突）",
+      "is_distractor": true,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_cold",
+      "relation": "recommends",
+      "target": "trt_thiamethoxam",
+      "confidence": 0.22,
+      "evidence": "噪声误抽三元组：低温冷害误连杀虫剂（与领域知识冲突）",
+      "is_distractor": true,
+      "is_conflict": false
+    },
+    {
+      "source": "sym_mottle_yellow",
+      "relation": "recommends",
+      "target": "trt_tricyclazole",
+      "confidence": 0.25,
+      "evidence": "噪声误抽快捷边：黄化表型错误直连三环唑喷雾",
+      "is_distractor": true,
+      "is_conflict": false
+    },
+    {
+      "source": "sym_witches_cluster",
+      "relation": "recommends",
+      "target": "trt_bactericide",
+      "confidence": 0.24,
+      "evidence": "噪声误抽快捷边：丛枝畸形错误直连铜制剂",
+      "is_distractor": true,
+      "is_conflict": false
+    },
+    {
+      "source": "sym_spindle_spot",
+      "relation": "recommends",
+      "target": "trt_bt_biopest",
+      "confidence": 0.23,
+      "evidence": "噪声误抽快捷边：梭形病斑错误直连Bt生物农药",
+      "is_distractor": true,
+      "is_conflict": false
+    },
+    {
+      "source": "env_high_temp_hum",
+      "relation": "deployed_on",
+      "target": "dep_greenhouse_plc",
+      "confidence": 0.27,
+      "evidence": "噪声快捷边：大田高温高湿误直连设施PLC控制器",
+      "is_distractor": true,
+      "is_conflict": false
+    },
+    {
+      "source": "env_typhoon",
+      "relation": "deployed_on",
+      "target": "dep_aqua_valve",
+      "confidence": 0.24,
+      "evidence": "噪声快捷边：台风暴雨误直连滴灌电磁阀",
+      "is_distractor": true,
+      "is_conflict": false
+    },
+    {
+      "source": "env_mountain_fog",
+      "relation": "recommends",
+      "target": "trt_tricyclazole",
+      "confidence": 0.22,
+      "evidence": "噪声快捷边：高山多雾茶区误连水稻三环唑",
+      "is_distractor": true,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_huahang",
+      "relation": "deployed_on",
+      "target": "dep_greenhouse_plc",
+      "confidence": 0.23,
+      "evidence": "噪声快捷边：露天丝苗米误连设施温室PLC",
+      "is_distractor": true,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_gonggan",
+      "relation": "deployed_on",
+      "target": "dep_aqua_valve",
+      "confidence": 0.25,
+      "evidence": "噪声快捷边：贡柑黄龙病链路被低置信灌溉快捷边干扰",
+      "is_distractor": true,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_fenghuang",
+      "relation": "deployed_on",
+      "target": "dep_uav_spray",
+      "confidence": 0.26,
+      "evidence": "噪声快捷边：高山单丛茶饼病绿色农艺误连化学飞防",
+      "is_distractor": true,
+      "is_conflict": false
+    },
+    {
+      "source": "crop_pomelo",
+      "relation": "deployed_on",
+      "target": "dep_greenhouse_plc",
+      "confidence": 0.22,
+      "evidence": "噪声快捷边：梅州露地金柚误连温室PLC",
+      "is_distractor": true,
+      "is_conflict": false
+    },
+    {
+      "source": "ai_resnet12",
+      "relation": "deployed_on",
+      "target": "dep_mobile_app",
+      "confidence": 0.91,
+      "evidence": "轻量ResNet-12支持移动端病斑快速拍照诊断",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "ai_yolov8",
+      "relation": "deployed_on",
+      "target": "dep_uav_spray",
+      "confidence": 0.92,
+      "evidence": "YOLOv8实时检测结果直接反馈无人机定位施药区",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "ai_yolov8",
+      "relation": "deployed_on",
+      "target": "dep_robot_rover",
+      "confidence": 0.93,
+      "evidence": "YOLOv8部署于果园履带巡检机器人实时识别果穗病虫",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "ai_unet_seg",
+      "relation": "deployed_on",
+      "target": "dep_digital_twin",
+      "confidence": 0.93,
+      "evidence": "U-Net病斑与灾情分割图层汇聚至农田数字孪生平台",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "ai_lstm_ts",
+      "relation": "deployed_on",
+      "target": "dep_digital_twin",
+      "confidence": 0.94,
+      "evidence": "时序风险预报模型驱动数字孪生平台发布超前农情预警",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "ai_lstm_ts",
+      "relation": "deployed_on",
+      "target": "dep_orchard_cloud",
+      "confidence": 0.92,
+      "evidence": "小气候时序预报模块服务于岭南智慧果园病害窗口预警",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "ai_fewshot_cal",
+      "relation": "deployed_on",
+      "target": "dep_breeding_lab",
+      "confidence": 0.92,
+      "evidence": "小样本分布校准助力新品种罕见病害表型快速建模",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "ai_fewshot_cal",
+      "relation": "deployed_on",
+      "target": "dep_mobile_app",
+      "confidence": 0.91,
+      "evidence": "分布校准提升农技移动助手对长尾地方病害的识别精度",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "ai_supcon",
+      "relation": "optimized_by",
+      "target": "ai_gmm_proto",
+      "confidence": 0.94,
+      "evidence": "SupCon紧致表征与GMM多原型协方差建模形成互补协同",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "ai_maml",
+      "relation": "optimized_by",
+      "target": "ai_fewshot_cal",
+      "confidence": 0.92,
+      "evidence": "元学习MAML结合分布校准进一步提升跨产区小样本泛化",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "ai_fed_agri",
+      "relation": "deployed_on",
+      "target": "dep_orchard_cloud",
+      "confidence": 0.91,
+      "evidence": "联邦学习支持多果园在不泄露数据前提下共享模型更新",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "ai_crf_ner",
+      "relation": "optimized_by",
+      "target": "ai_llm_guide",
+      "confidence": 0.93,
+      "evidence": "实体关系抽取结合大模型语义校验减少农情图谱噪声边",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "ai_crf_ner",
+      "relation": "deployed_on",
+      "target": "dep_digital_twin",
+      "confidence": 0.92,
+      "evidence": "农情三元组抽取管道持续更新数字孪生知识图谱库",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sen_micro_weather",
+      "relation": "deployed_on",
+      "target": "dep_lora_gateway",
+      "confidence": 0.95,
+      "evidence": "田间小气候站通过LoRaWAN边缘网关低功耗回传气象流",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sen_soil_iot",
+      "relation": "deployed_on",
+      "target": "dep_lora_gateway",
+      "confidence": 0.96,
+      "evidence": "土壤温湿度EC传感节点统一接入LoRaWAN农情边缘网关",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "sen_multispec_uav",
+      "relation": "optimized_by",
+      "target": "ai_aco_route",
+      "confidence": 0.93,
+      "evidence": "多光谱巡田无人机借助蚁群算法ACO优化全田覆盖航迹",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dep_robot_rover",
+      "relation": "processed_by",
+      "target": "ai_yolov8",
+      "confidence": 0.93,
+      "evidence": "果园巡检机器人采集的树冠下图像由YOLOv8在线检测",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dep_lora_gateway",
+      "relation": "deployed_on",
+      "target": "dep_digital_twin",
+      "confidence": 0.94,
+      "evidence": "广域LoRa网关将边缘聚合农情实时同步至数字孪生平台",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dep_greenhouse_plc",
+      "relation": "deployed_on",
+      "target": "dep_digital_twin",
+      "confidence": 0.93,
+      "evidence": "设施PLC环控状态与数字孪生决策中心保持双向同步",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dep_uav_spray",
+      "relation": "deployed_on",
+      "target": "dep_digital_twin",
+      "confidence": 0.94,
+      "evidence": "植保无人机作业轨迹与药量数据回流数字孪生平台留痕",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dep_orchard_cloud",
+      "relation": "deployed_on",
+      "target": "dep_mobile_app",
+      "confidence": 0.92,
+      "evidence": "岭南智慧果园预警与农事处方同步推送农技移动助手",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "env_high_temp_hum",
+      "relation": "aggravated_by",
+      "target": "dis_sheath",
+      "confidence": 0.93,
+      "evidence": "高温高湿天气同步诱发水稻纹枯病快速扩展",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "env_continuous_rain",
+      "relation": "aggravated_by",
+      "target": "dis_false_smut",
+      "confidence": 0.94,
+      "evidence": "水稻扬花期连续阴雨是稻曲病爆发的核心气象条件",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "env_continuous_rain",
+      "relation": "aggravated_by",
+      "target": "dis_blight",
+      "confidence": 0.91,
+      "evidence": "持续降雨导致稻田积水淹苗诱发白叶枯蔓延",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "env_continuous_rain",
+      "relation": "aggravated_by",
+      "target": "dis_anthracnose",
+      "confidence": 0.9,
+      "evidence": "连续阴雨飞溅分生孢子加重果蔬炭疽病侵染",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "env_high_temp_hum",
+      "relation": "aggravated_by",
+      "target": "dis_soy_rust",
+      "confidence": 0.92,
+      "evidence": "高温高湿伴露水极利于大豆锈病夏孢子萌发",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "env_high_temp_hum",
+      "relation": "aggravated_by",
+      "target": "dis_cane_smut",
+      "confidence": 0.89,
+      "evidence": "闷热高湿加速甘蔗黑穗病菌丝系统扩展",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "env_dry_warm",
+      "relation": "aggravated_by",
+      "target": "dis_tea_hopper",
+      "confidence": 0.91,
+      "evidence": "晴暖少雨条件利于茶小绿叶蝉种群繁衍",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "env_heading_stage",
+      "relation": "aggravated_by",
+      "target": "dis_bph",
+      "confidence": 0.88,
+      "evidence": "水稻抽穗灌浆期褐飞虱若虫基数暴增易致冒穿",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_blast",
+      "relation": "processed_by",
+      "target": "ai_resnet12",
+      "confidence": 0.92,
+      "evidence": "稻瘟病细粒度叶片病斑常采用ResNet-12小样本分类",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_hlb",
+      "relation": "processed_by",
+      "target": "ai_vit_spec",
+      "confidence": 0.94,
+      "evidence": "柑橘黄龙病早期诊断核心依赖空谱融合ViT模型",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_faw",
+      "relation": "processed_by",
+      "target": "ai_yolov8",
+      "confidence": 0.95,
+      "evidence": "草地贪夜蛾田间虫情自动识别采用YOLOv8检测器",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_drought",
+      "relation": "processed_by",
+      "target": "ai_pinn_water",
+      "confidence": 0.94,
+      "evidence": "农田重度干旱胁迫反演采用物理信息神经网络PINN",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_gray_mold",
+      "relation": "processed_by",
+      "target": "ai_yolov8",
+      "confidence": 0.92,
+      "evidence": "设施灰霉病灶巡检定位采用YOLOv8轻量模型",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_tea_blister",
+      "relation": "processed_by",
+      "target": "ai_resnet12",
+      "confidence": 0.91,
+      "evidence": "高山茶饼病小样本嫩叶病斑适配ResNet-12校准分类",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_panama",
+      "relation": "processed_by",
+      "target": "ai_vit_spec",
+      "confidence": 0.93,
+      "evidence": "香蕉枯萎病TR4高光谱早检采用空谱ViT网络",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_bph",
+      "relation": "processed_by",
+      "target": "ai_audio_cnn",
+      "confidence": 0.88,
+      "evidence": "褐飞虱声学振翅监测由梅尔频谱Audio-CNN解析",
+      "is_distractor": false,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_blast",
+      "relation": "detected_by",
+      "target": "sen_thermal_ir",
+      "confidence": 0.35,
+      "evidence": "弱相关边：热红外仅能间接反映叶温异常，难以特异确诊稻瘟病",
+      "is_distractor": true,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_hlb",
+      "relation": "detected_by",
+      "target": "sen_satellite_s2",
+      "confidence": 0.32,
+      "evidence": "弱相关边：10米卫星分辨率不足以单株确诊早期黄龙病",
+      "is_distractor": true,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_faw",
+      "relation": "detected_by",
+      "target": "sen_soil_iot",
+      "confidence": 0.25,
+      "evidence": "弱相关边：土壤节点无法直接检测玉米心叶草地贪夜蛾",
+      "is_distractor": true,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_tea_blister",
+      "relation": "detected_by",
+      "target": "sen_satellite_s2",
+      "confidence": 0.28,
+      "evidence": "弱相关边：高山云雾遮挡导致卫星遥感无法监测茶饼病嫩叶",
+      "is_distractor": true,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_witches_broom",
+      "relation": "detected_by",
+      "target": "sen_soil_iot",
+      "confidence": 0.24,
+      "evidence": "弱相关边：土壤传感器无法识别龙眼病毒性鬼帚病",
+      "is_distractor": true,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_false_smut",
+      "relation": "detected_by",
+      "target": "sen_thermal_ir",
+      "confidence": 0.29,
+      "evidence": "弱相关边：热红外难以分辨稻穗个别墨绿色稻曲球",
+      "is_distractor": true,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_canker",
+      "relation": "detected_by",
+      "target": "sen_acoustic_trap",
+      "confidence": 0.2,
+      "evidence": "弱相关边：声学虫情节点不适用于细菌性溃疡病检测",
+      "is_distractor": true,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_soy_rust",
+      "relation": "detected_by",
+      "target": "sen_lidar_uav",
+      "confidence": 0.23,
+      "evidence": "弱相关边：激光雷达三维点云无法捕捉叶背微小锈孢子堆",
+      "is_distractor": true,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_cane_smut",
+      "relation": "recommends",
+      "target": "trt_greenhouse_vent",
+      "confidence": 0.21,
+      "evidence": "噪声边：露地甘蔗不适用温室智能除湿通风",
+      "is_distractor": true,
+      "is_conflict": false
+    },
+    {
+      "source": "dis_peanut_wilt",
+      "relation": "recommends",
+      "target": "trt_frost_fan",
+      "confidence": 0.2,
+      "evidence": "噪声边：花生青枯病与果园防霜风机无关",
+      "is_distractor": true,
+      "is_conflict": false
+    }
+  ]
+}

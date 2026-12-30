@@ -1,0 +1,583 @@
+{
+  "meta": {
+    "project": "AgriAI-Reasoner",
+    "python_version": "3.13.12",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 197 Stepping 2, GenuineIntel",
+    "timestamp": "2026-12-30 11:11:04"
+  },
+  "dataset_stats": {
+    "num_entities": 152,
+    "num_tail_entities": 44,
+    "num_edges": 325,
+    "num_distractor_edges": 34,
+    "num_conflict_edges": 8,
+    "num_queries": 80,
+    "val_queries": 30,
+    "test_queries": 50,
+    "unanswerable_queries": 15
+  },
+  "calibration_summary": {
+    "num_tail_entities": 44,
+    "mean_raw_alignment": 0.1741,
+    "mean_calibrated_alignment": 0.6285,
+    "mean_alignment_gain": 0.4544
+  },
+  "ga_optimization": {
+    "best_fitness": 101.575,
+    "best_params": {
+      "w_sem": 0.3269,
+      "w_struct": 0.2817,
+      "w_conf": 0.3914,
+      "c_puct": 1.6912,
+      "lambda_cal": 0.6156,
+      "tau_abstain": 0.57
+    },
+    "best_val_metrics": {
+      "hits_at_1": 100.0,
+      "hits_at_3": 100.0,
+      "path_f1": 98.98,
+      "tail_hits_at_1": 100.0,
+      "hallucination_rate": 6.67,
+      "abstention_f1": 75.0,
+      "hop_hits_at_1": {
+        "2-hop": 100.0,
+        "3-hop": 100.0,
+        "4-hop": 100.0
+      },
+      "counts": {
+        "answerable": 25,
+        "unanswerable": 5,
+        "tail": 5,
+        "true_abstain": 3,
+        "false_abstain": 0,
+        "hallucinations": 2
+      }
+    },
+    "history": [
+      {
+        "generation": 1,
+        "best_fitness": 101.33,
+        "gen_best_fitness": 101.33,
+        "mean_fitness": 100.596,
+        "worst_fitness": 99.275,
+        "best_hits_at_1": 100.0,
+        "best_hallucination_rate": 6.67
+      },
+      {
+        "generation": 2,
+        "best_fitness": 101.452,
+        "gen_best_fitness": 101.452,
+        "mean_fitness": 101.118,
+        "worst_fitness": 99.332,
+        "best_hits_at_1": 100.0,
+        "best_hallucination_rate": 6.67
+      },
+      {
+        "generation": 3,
+        "best_fitness": 101.561,
+        "gen_best_fitness": 101.561,
+        "mean_fitness": 101.256,
+        "worst_fitness": 99.366,
+        "best_hits_at_1": 100.0,
+        "best_hallucination_rate": 6.67
+      },
+      {
+        "generation": 4,
+        "best_fitness": 101.569,
+        "gen_best_fitness": 101.569,
+        "mean_fitness": 101.228,
+        "worst_fitness": 99.497,
+        "best_hits_at_1": 100.0,
+        "best_hallucination_rate": 6.67
+      },
+      {
+        "generation": 5,
+        "best_fitness": 101.574,
+        "gen_best_fitness": 101.574,
+        "mean_fitness": 101.537,
+        "worst_fitness": 101.244,
+        "best_hits_at_1": 100.0,
+        "best_hallucination_rate": 6.67
+      },
+      {
+        "generation": 6,
+        "best_fitness": 101.574,
+        "gen_best_fitness": 101.574,
+        "mean_fitness": 101.56,
+        "worst_fitness": 101.497,
+        "best_hits_at_1": 100.0,
+        "best_hallucination_rate": 6.67
+      },
+      {
+        "generation": 7,
+        "best_fitness": 101.575,
+        "gen_best_fitness": 101.575,
+        "mean_fitness": 101.57,
+        "worst_fitness": 101.539,
+        "best_hits_at_1": 100.0,
+        "best_hallucination_rate": 6.67
+      },
+      {
+        "generation": 8,
+        "best_fitness": 101.575,
+        "gen_best_fitness": 101.575,
+        "mean_fitness": 101.541,
+        "worst_fitness": 101.227,
+        "best_hits_at_1": 100.0,
+        "best_hallucination_rate": 6.67
+      },
+      {
+        "generation": 9,
+        "best_fitness": 101.575,
+        "gen_best_fitness": 101.575,
+        "mean_fitness": 101.563,
+        "worst_fitness": 101.478,
+        "best_hits_at_1": 100.0,
+        "best_hallucination_rate": 6.67
+      },
+      {
+        "generation": 10,
+        "best_fitness": 101.575,
+        "gen_best_fitness": 101.575,
+        "mean_fitness": 101.564,
+        "worst_fitness": 101.521,
+        "best_hits_at_1": 100.0,
+        "best_hallucination_rate": 6.67
+      },
+      {
+        "generation": 11,
+        "best_fitness": 101.575,
+        "gen_best_fitness": 101.575,
+        "mean_fitness": 101.555,
+        "worst_fitness": 101.31,
+        "best_hits_at_1": 100.0,
+        "best_hallucination_rate": 6.67
+      },
+      {
+        "generation": 12,
+        "best_fitness": 101.575,
+        "gen_best_fitness": 101.575,
+        "mean_fitness": 101.566,
+        "worst_fitness": 101.516,
+        "best_hits_at_1": 100.0,
+        "best_hallucination_rate": 6.67
+      },
+      {
+        "generation": 13,
+        "best_fitness": 101.575,
+        "gen_best_fitness": 101.575,
+        "mean_fitness": 101.563,
+        "worst_fitness": 101.478,
+        "best_hits_at_1": 100.0,
+        "best_hallucination_rate": 6.67
+      },
+      {
+        "generation": 14,
+        "best_fitness": 101.575,
+        "gen_best_fitness": 101.575,
+        "mean_fitness": 101.568,
+        "worst_fitness": 101.511,
+        "best_hits_at_1": 100.0,
+        "best_hallucination_rate": 6.67
+      },
+      {
+        "generation": 15,
+        "best_fitness": 101.575,
+        "gen_best_fitness": 101.575,
+        "mean_fitness": 101.57,
+        "worst_fitness": 101.525,
+        "best_hits_at_1": 100.0,
+        "best_hallucination_rate": 6.67
+      },
+      {
+        "generation": 16,
+        "best_fitness": 101.575,
+        "gen_best_fitness": 101.575,
+        "mean_fitness": 101.56,
+        "worst_fitness": 101.355,
+        "best_hits_at_1": 100.0,
+        "best_hallucination_rate": 6.67
+      },
+      {
+        "generation": 17,
+        "best_fitness": 101.575,
+        "gen_best_fitness": 101.575,
+        "mean_fitness": 101.573,
+        "worst_fitness": 101.557,
+        "best_hits_at_1": 100.0,
+        "best_hallucination_rate": 6.67
+      },
+      {
+        "generation": 18,
+        "best_fitness": 101.575,
+        "gen_best_fitness": 101.575,
+        "mean_fitness": 101.57,
+        "worst_fitness": 101.54,
+        "best_hits_at_1": 100.0,
+        "best_hallucination_rate": 6.67
+      },
+      {
+        "generation": 19,
+        "best_fitness": 101.575,
+        "gen_best_fitness": 101.575,
+        "mean_fitness": 101.573,
+        "worst_fitness": 101.556,
+        "best_hits_at_1": 100.0,
+        "best_hallucination_rate": 6.67
+      },
+      {
+        "generation": 20,
+        "best_fitness": 101.575,
+        "gen_best_fitness": 101.575,
+        "mean_fitness": 101.573,
+        "worst_fitness": 101.541,
+        "best_hits_at_1": 100.0,
+        "best_hallucination_rate": 6.67
+      }
+    ],
+    "config": {
+      "pop_size": 16,
+      "generations": 20,
+      "crossover_rate": 0.8,
+      "mutation_rate": 0.22,
+      "elitism": 2
+    },
+    "elapsed_seconds": 54.19
+  },
+  "test_benchmark": {
+    "split": "test",
+    "num_queries": 50,
+    "methods": [
+      {
+        "hits_at_1": 50.0,
+        "hits_at_3": 90.0,
+        "path_f1": 67.4,
+        "tail_hits_at_1": 43.33,
+        "hallucination_rate": 50.0,
+        "abstention_f1": 0.0,
+        "hop_hits_at_1": {
+          "2-hop": 66.67,
+          "3-hop": 60.0,
+          "4-hop": 10.0
+        },
+        "counts": {
+          "answerable": 40,
+          "unanswerable": 10,
+          "tail": 30,
+          "true_abstain": 0,
+          "false_abstain": 0,
+          "hallucinations": 25
+        },
+        "avg_latency_ms": 0.9,
+        "model": "BFS Baseline"
+      },
+      {
+        "hits_at_1": 97.5,
+        "hits_at_3": 97.5,
+        "path_f1": 95.3,
+        "tail_hits_at_1": 96.67,
+        "hallucination_rate": 20.0,
+        "abstention_f1": 0.0,
+        "hop_hits_at_1": {
+          "2-hop": 100.0,
+          "3-hop": 100.0,
+          "4-hop": 90.0
+        },
+        "counts": {
+          "answerable": 40,
+          "unanswerable": 10,
+          "tail": 30,
+          "true_abstain": 0,
+          "false_abstain": 0,
+          "hallucinations": 10
+        },
+        "avg_latency_ms": 1.76,
+        "model": "A* Only"
+      },
+      {
+        "hits_at_1": 97.5,
+        "hits_at_3": 100.0,
+        "path_f1": 95.63,
+        "tail_hits_at_1": 96.67,
+        "hallucination_rate": 20.0,
+        "abstention_f1": 0.0,
+        "hop_hits_at_1": {
+          "2-hop": 100.0,
+          "3-hop": 100.0,
+          "4-hop": 90.0
+        },
+        "counts": {
+          "answerable": 40,
+          "unanswerable": 10,
+          "tail": 30,
+          "true_abstain": 0,
+          "false_abstain": 0,
+          "hallucinations": 10
+        },
+        "avg_latency_ms": 5.91,
+        "model": "MCTS Only"
+      },
+      {
+        "hits_at_1": 97.5,
+        "hits_at_3": 100.0,
+        "path_f1": 95.63,
+        "tail_hits_at_1": 96.67,
+        "hallucination_rate": 20.0,
+        "abstention_f1": 0.0,
+        "hop_hits_at_1": {
+          "2-hop": 100.0,
+          "3-hop": 100.0,
+          "4-hop": 90.0
+        },
+        "counts": {
+          "answerable": 40,
+          "unanswerable": 10,
+          "tail": 30,
+          "true_abstain": 0,
+          "false_abstain": 0,
+          "hallucinations": 10
+        },
+        "avg_latency_ms": 7.45,
+        "model": "Hybrid A*+MCTS"
+      },
+      {
+        "hits_at_1": 100.0,
+        "hits_at_3": 100.0,
+        "path_f1": 96.9,
+        "tail_hits_at_1": 100.0,
+        "hallucination_rate": 20.0,
+        "abstention_f1": 0.0,
+        "hop_hits_at_1": {
+          "2-hop": 100.0,
+          "3-hop": 100.0,
+          "4-hop": 100.0
+        },
+        "counts": {
+          "answerable": 40,
+          "unanswerable": 10,
+          "tail": 30,
+          "true_abstain": 0,
+          "false_abstain": 0,
+          "hallucinations": 10
+        },
+        "avg_latency_ms": 7.58,
+        "model": "Hybrid + Few-Shot Cal"
+      },
+      {
+        "hits_at_1": 100.0,
+        "hits_at_3": 100.0,
+        "path_f1": 97.4,
+        "tail_hits_at_1": 100.0,
+        "hallucination_rate": 2.0,
+        "abstention_f1": 94.74,
+        "hop_hits_at_1": {
+          "2-hop": 100.0,
+          "3-hop": 100.0,
+          "4-hop": 100.0
+        },
+        "counts": {
+          "answerable": 40,
+          "unanswerable": 10,
+          "tail": 30,
+          "true_abstain": 9,
+          "false_abstain": 0,
+          "hallucinations": 1
+        },
+        "avg_latency_ms": 8.47,
+        "model": "Full Framework (Ours)"
+      }
+    ]
+  },
+  "full_benchmark": {
+    "split": "all",
+    "num_queries": 80,
+    "methods": [
+      {
+        "hits_at_1": 61.54,
+        "hits_at_3": 93.85,
+        "path_f1": 74.24,
+        "tail_hits_at_1": 48.57,
+        "hallucination_rate": 41.25,
+        "abstention_f1": 0.0,
+        "hop_hits_at_1": {
+          "2-hop": 68.0,
+          "3-hop": 76.0,
+          "4-hop": 26.67
+        },
+        "counts": {
+          "answerable": 65,
+          "unanswerable": 15,
+          "tail": 35,
+          "true_abstain": 0,
+          "false_abstain": 0,
+          "hallucinations": 33
+        },
+        "avg_latency_ms": 1.11,
+        "model": "BFS Baseline"
+      },
+      {
+        "hits_at_1": 96.92,
+        "hits_at_3": 98.46,
+        "path_f1": 95.17,
+        "tail_hits_at_1": 97.14,
+        "hallucination_rate": 18.75,
+        "abstention_f1": 0.0,
+        "hop_hits_at_1": {
+          "2-hop": 100.0,
+          "3-hop": 96.0,
+          "4-hop": 93.33
+        },
+        "counts": {
+          "answerable": 65,
+          "unanswerable": 15,
+          "tail": 35,
+          "true_abstain": 0,
+          "false_abstain": 0,
+          "hallucinations": 15
+        },
+        "avg_latency_ms": 2.08,
+        "model": "A* Only"
+      },
+      {
+        "hits_at_1": 96.92,
+        "hits_at_3": 100.0,
+        "path_f1": 95.55,
+        "tail_hits_at_1": 97.14,
+        "hallucination_rate": 18.75,
+        "abstention_f1": 0.0,
+        "hop_hits_at_1": {
+          "2-hop": 100.0,
+          "3-hop": 96.0,
+          "4-hop": 93.33
+        },
+        "counts": {
+          "answerable": 65,
+          "unanswerable": 15,
+          "tail": 35,
+          "true_abstain": 0,
+          "false_abstain": 0,
+          "hallucinations": 15
+        },
+        "avg_latency_ms": 6.57,
+        "model": "MCTS Only"
+      },
+      {
+        "hits_at_1": 96.92,
+        "hits_at_3": 100.0,
+        "path_f1": 95.55,
+        "tail_hits_at_1": 97.14,
+        "hallucination_rate": 18.75,
+        "abstention_f1": 0.0,
+        "hop_hits_at_1": {
+          "2-hop": 100.0,
+          "3-hop": 96.0,
+          "4-hop": 93.33
+        },
+        "counts": {
+          "answerable": 65,
+          "unanswerable": 15,
+          "tail": 35,
+          "true_abstain": 0,
+          "false_abstain": 0,
+          "hallucinations": 15
+        },
+        "avg_latency_ms": 7.44,
+        "model": "Hybrid A*+MCTS"
+      },
+      {
+        "hits_at_1": 100.0,
+        "hits_at_3": 100.0,
+        "path_f1": 96.5,
+        "tail_hits_at_1": 100.0,
+        "hallucination_rate": 18.75,
+        "abstention_f1": 0.0,
+        "hop_hits_at_1": {
+          "2-hop": 100.0,
+          "3-hop": 100.0,
+          "4-hop": 100.0
+        },
+        "counts": {
+          "answerable": 65,
+          "unanswerable": 15,
+          "tail": 35,
+          "true_abstain": 0,
+          "false_abstain": 0,
+          "hallucinations": 15
+        },
+        "avg_latency_ms": 7.61,
+        "model": "Hybrid + Few-Shot Cal"
+      },
+      {
+        "hits_at_1": 100.0,
+        "hits_at_3": 100.0,
+        "path_f1": 97.93,
+        "tail_hits_at_1": 100.0,
+        "hallucination_rate": 3.75,
+        "abstention_f1": 88.89,
+        "hop_hits_at_1": {
+          "2-hop": 100.0,
+          "3-hop": 100.0,
+          "4-hop": 100.0
+        },
+        "counts": {
+          "answerable": 65,
+          "unanswerable": 15,
+          "tail": 35,
+          "true_abstain": 12,
+          "false_abstain": 0,
+          "hallucinations": 3
+        },
+        "avg_latency_ms": 7.35,
+        "model": "Full Framework (Ours)"
+      }
+    ]
+  },
+  "calibration_sensitivity": [
+    {
+      "tail_noise_std": 0.2,
+      "raw_alignment": 0.4785,
+      "calibrated_alignment": 0.7727,
+      "tail_hits1_without_cal": 96.67,
+      "tail_hits1_with_cal": 100.0,
+      "overall_hits1_without_cal": 97.5,
+      "overall_hits1_with_cal": 100.0
+    },
+    {
+      "tail_noise_std": 0.35,
+      "raw_alignment": 0.2922,
+      "calibrated_alignment": 0.6898,
+      "tail_hits1_without_cal": 96.67,
+      "tail_hits1_with_cal": 100.0,
+      "overall_hits1_without_cal": 97.5,
+      "overall_hits1_with_cal": 100.0
+    },
+    {
+      "tail_noise_std": 0.5,
+      "raw_alignment": 0.2039,
+      "calibrated_alignment": 0.6441,
+      "tail_hits1_without_cal": 96.67,
+      "tail_hits1_with_cal": 100.0,
+      "overall_hits1_without_cal": 97.5,
+      "overall_hits1_with_cal": 100.0
+    },
+    {
+      "tail_noise_std": 0.65,
+      "raw_alignment": 0.1538,
+      "calibrated_alignment": 0.6158,
+      "tail_hits1_without_cal": 96.67,
+      "tail_hits1_with_cal": 100.0,
+      "overall_hits1_without_cal": 97.5,
+      "overall_hits1_with_cal": 100.0
+    },
+    {
+      "tail_noise_std": 0.8,
+      "raw_alignment": 0.1218,
+      "calibrated_alignment": 0.5979,
+      "tail_hits1_without_cal": 96.67,
+      "tail_hits1_with_cal": 100.0,
+      "overall_hits1_without_cal": 97.5,
+      "overall_hits1_with_cal": 100.0
+    }
+  ]
+}

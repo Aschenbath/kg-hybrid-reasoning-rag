@@ -1,0 +1,1646 @@
+[
+  {
+    "id": "q01",
+    "split": "val",
+    "hop_count": 2,
+    "is_tail_query": false,
+    "is_unanswerable": false,
+    "question": "水稻易发的稻瘟病推荐什么精准防控措施？",
+    "start_entity": "crop_rice",
+    "target_type": "Treatment",
+    "expected_answer": "trt_tricyclazole",
+    "gold_path": [
+      "crop_rice",
+      "dis_blast",
+      "trt_tricyclazole"
+    ],
+    "query_relations": [
+      "susceptible_to",
+      "recommends"
+    ]
+  },
+  {
+    "id": "q02",
+    "split": "val",
+    "hop_count": 2,
+    "is_tail_query": false,
+    "is_unanswerable": false,
+    "question": "水稻受褐飞虱为害后推荐采取哪种靶向施药方案？",
+    "start_entity": "crop_rice",
+    "target_type": "Treatment",
+    "expected_answer": "trt_thiamethoxam",
+    "gold_path": [
+      "crop_rice",
+      "dis_bph",
+      "trt_thiamethoxam"
+    ],
+    "query_relations": [
+      "susceptible_to",
+      "recommends"
+    ]
+  },
+  {
+    "id": "q03",
+    "split": "val",
+    "hop_count": 2,
+    "is_tail_query": false,
+    "is_unanswerable": false,
+    "question": "台风强风暴雨诱发水稻白叶枯病后应采用什么防控措施？",
+    "start_entity": "env_typhoon",
+    "target_type": "Treatment",
+    "expected_answer": "trt_bactericide",
+    "gold_path": [
+      "env_typhoon",
+      "dis_blight",
+      "trt_bactericide"
+    ],
+    "query_relations": [
+      "aggravated_by",
+      "recommends"
+    ]
+  },
+  {
+    "id": "q04",
+    "split": "val",
+    "hop_count": 2,
+    "is_tail_query": false,
+    "is_unanswerable": false,
+    "question": "连续阴雨寡照加重荔枝霜疫霉病时推荐哪种保护性喷施方案？",
+    "start_entity": "env_continuous_rain",
+    "target_type": "Treatment",
+    "expected_answer": "trt_pyraclostrobin",
+    "gold_path": [
+      "env_continuous_rain",
+      "dis_downy",
+      "trt_pyraclostrobin"
+    ],
+    "query_relations": [
+      "aggravated_by",
+      "recommends"
+    ]
+  },
+  {
+    "id": "q05",
+    "split": "val",
+    "hop_count": 2,
+    "is_tail_query": false,
+    "is_unanswerable": false,
+    "question": "柑橘木虱迁飞高峰期扩散黄龙病需要什么感知设备进行早检？",
+    "start_entity": "env_psyllid_peak",
+    "target_type": "Sensor",
+    "expected_answer": "sen_hyperspec",
+    "gold_path": [
+      "env_psyllid_peak",
+      "dis_hlb",
+      "sen_hyperspec"
+    ],
+    "query_relations": [
+      "aggravated_by",
+      "detected_by"
+    ]
+  },
+  {
+    "id": "q06",
+    "split": "val",
+    "hop_count": 2,
+    "is_tail_query": true,
+    "is_unanswerable": false,
+    "question": "长尾品种德庆贡柑高度易感黄龙病，核心防控策略是什么？",
+    "start_entity": "crop_gonggan",
+    "target_type": "Treatment",
+    "expected_answer": "trt_hlb_eradicate",
+    "gold_path": [
+      "crop_gonggan",
+      "dis_hlb",
+      "trt_hlb_eradicate"
+    ],
+    "query_relations": [
+      "susceptible_to",
+      "recommends"
+    ]
+  },
+  {
+    "id": "q07",
+    "split": "val",
+    "hop_count": 2,
+    "is_tail_query": true,
+    "is_unanswerable": false,
+    "question": "高山多雾微气候诱发茶饼病时推荐什么绿色农艺防控方式？",
+    "start_entity": "env_mountain_fog",
+    "target_type": "Treatment",
+    "expected_answer": "trt_tea_shade_pick",
+    "gold_path": [
+      "env_mountain_fog",
+      "dis_tea_blister",
+      "trt_tea_shade_pick"
+    ],
+    "query_relations": [
+      "aggravated_by",
+      "recommends"
+    ]
+  },
+  {
+    "id": "q08",
+    "split": "val",
+    "hop_count": 2,
+    "is_tail_query": false,
+    "is_unanswerable": false,
+    "question": "温室低温高湿结露引发设施灰霉病应优先采取哪类调控措施？",
+    "start_entity": "env_greenhouse_cold_wet",
+    "target_type": "Treatment",
+    "expected_answer": "trt_greenhouse_vent",
+    "gold_path": [
+      "env_greenhouse_cold_wet",
+      "dis_gray_mold",
+      "trt_greenhouse_vent"
+    ],
+    "query_relations": [
+      "aggravated_by",
+      "recommends"
+    ]
+  },
+  {
+    "id": "q09",
+    "split": "val",
+    "hop_count": 2,
+    "is_tail_query": false,
+    "is_unanswerable": false,
+    "question": "伏旱持续高温少雨引发重度干旱胁迫时最灵敏的监测传感器是什么？",
+    "start_entity": "env_heatwave_dry",
+    "target_type": "Sensor",
+    "expected_answer": "sen_thermal_ir",
+    "gold_path": [
+      "env_heatwave_dry",
+      "dis_drought",
+      "sen_thermal_ir"
+    ],
+    "query_relations": [
+      "aggravated_by",
+      "detected_by"
+    ]
+  },
+  {
+    "id": "q10",
+    "split": "val",
+    "hop_count": 2,
+    "is_tail_query": true,
+    "is_unanswerable": false,
+    "question": "倒春寒低温冷潮引发冷害胁迫，应使用哪种成像设备早期定量诊断？",
+    "start_entity": "env_cold_snap",
+    "target_type": "Sensor",
+    "expected_answer": "sen_chlorophyll_fluo",
+    "gold_path": [
+      "env_cold_snap",
+      "dis_cold",
+      "sen_chlorophyll_fluo"
+    ],
+    "query_relations": [
+      "aggravated_by",
+      "detected_by"
+    ]
+  },
+  {
+    "id": "q11",
+    "split": "test",
+    "hop_count": 2,
+    "is_tail_query": true,
+    "is_unanswerable": false,
+    "question": "华航丝苗在抽穗期易感稻曲病，推荐什么破口前预防施药措施？",
+    "start_entity": "crop_huahang",
+    "target_type": "Treatment",
+    "expected_answer": "trt_tebuconazole",
+    "gold_path": [
+      "crop_huahang",
+      "dis_false_smut",
+      "trt_tebuconazole"
+    ],
+    "query_relations": [
+      "susceptible_to",
+      "recommends"
+    ]
+  },
+  {
+    "id": "q12",
+    "split": "test",
+    "hop_count": 2,
+    "is_tail_query": true,
+    "is_unanswerable": false,
+    "question": "糯米糍荔枝采前易受蒂蛀虫危害，推荐什么绿色防控措施？",
+    "start_entity": "crop_nuomici",
+    "target_type": "Treatment",
+    "expected_answer": "trt_pheromone_trap",
+    "gold_path": [
+      "crop_nuomici",
+      "dis_borer",
+      "trt_pheromone_trap"
+    ],
+    "query_relations": [
+      "susceptible_to",
+      "recommends"
+    ]
+  },
+  {
+    "id": "q13",
+    "split": "test",
+    "hop_count": 2,
+    "is_tail_query": true,
+    "is_unanswerable": false,
+    "question": "储良龙眼易发病毒性鬼帚病，应采取哪种治本农艺策略？",
+    "start_entity": "crop_longan",
+    "target_type": "Treatment",
+    "expected_answer": "trt_resistant_breed",
+    "gold_path": [
+      "crop_longan",
+      "dis_witches_broom",
+      "trt_resistant_breed"
+    ],
+    "query_relations": [
+      "susceptible_to",
+      "recommends"
+    ]
+  },
+  {
+    "id": "q14",
+    "split": "test",
+    "hop_count": 2,
+    "is_tail_query": true,
+    "is_unanswerable": false,
+    "question": "梅州金柚易发柑橘溃疡病，推荐什么修剪与保护措施？",
+    "start_entity": "crop_pomelo",
+    "target_type": "Treatment",
+    "expected_answer": "trt_canker_prune",
+    "gold_path": [
+      "crop_pomelo",
+      "dis_canker",
+      "trt_canker_prune"
+    ],
+    "query_relations": [
+      "susceptible_to",
+      "recommends"
+    ]
+  },
+  {
+    "id": "q15",
+    "split": "test",
+    "hop_count": 2,
+    "is_tail_query": true,
+    "is_unanswerable": false,
+    "question": "华美甜玉米易招引草地贪夜蛾，推荐哪种环保生物农药方案？",
+    "start_entity": "crop_sweetcorn",
+    "target_type": "Treatment",
+    "expected_answer": "trt_bt_biopest",
+    "gold_path": [
+      "crop_sweetcorn",
+      "dis_faw",
+      "trt_bt_biopest"
+    ],
+    "query_relations": [
+      "susceptible_to",
+      "recommends"
+    ]
+  },
+  {
+    "id": "q16",
+    "split": "test",
+    "hop_count": 2,
+    "is_tail_query": true,
+    "is_unanswerable": false,
+    "question": "凤凰单丛茶易感茶饼病，推荐采用什么田间管理措施？",
+    "start_entity": "crop_fenghuang",
+    "target_type": "Treatment",
+    "expected_answer": "trt_tea_shade_pick",
+    "gold_path": [
+      "crop_fenghuang",
+      "dis_tea_blister",
+      "trt_tea_shade_pick"
+    ],
+    "query_relations": [
+      "susceptible_to",
+      "recommends"
+    ]
+  },
+  {
+    "id": "q17",
+    "split": "test",
+    "hop_count": 2,
+    "is_tail_query": true,
+    "is_unanswerable": false,
+    "question": "甘蔗易发系统性黑穗病，源头种茎消毒应采取什么措施？",
+    "start_entity": "crop_sugarcane",
+    "target_type": "Treatment",
+    "expected_answer": "trt_hot_cane_seed",
+    "gold_path": [
+      "crop_sugarcane",
+      "dis_cane_smut",
+      "trt_hot_cane_seed"
+    ],
+    "query_relations": [
+      "susceptible_to",
+      "recommends"
+    ]
+  },
+  {
+    "id": "q18",
+    "split": "test",
+    "hop_count": 2,
+    "is_tail_query": true,
+    "is_unanswerable": false,
+    "question": "大豆易发气传大豆锈病，哪种自动采集设备可早期截获病原孢子？",
+    "start_entity": "crop_soybean",
+    "target_type": "Sensor",
+    "expected_answer": "sen_spore_trap",
+    "gold_path": [
+      "crop_soybean",
+      "dis_soy_rust",
+      "sen_spore_trap"
+    ],
+    "query_relations": [
+      "susceptible_to",
+      "detected_by"
+    ]
+  },
+  {
+    "id": "q19",
+    "split": "test",
+    "hop_count": 2,
+    "is_tail_query": true,
+    "is_unanswerable": false,
+    "question": "咸潮倒灌土壤返盐引发盐渍化胁迫，推荐什么工程与农艺改良方案？",
+    "start_entity": "env_coastal_tide",
+    "target_type": "Treatment",
+    "expected_answer": "trt_salt_leach",
+    "gold_path": [
+      "env_coastal_tide",
+      "dis_salinity",
+      "trt_salt_leach"
+    ],
+    "query_relations": [
+      "aggravated_by",
+      "recommends"
+    ]
+  },
+  {
+    "id": "q20",
+    "split": "test",
+    "hop_count": 2,
+    "is_tail_query": false,
+    "is_unanswerable": false,
+    "question": "田间发现叶片不对称斑驳黄化症状，应立即落实哪项柑橘黄龙病防控措施？",
+    "start_entity": "sym_mottle_yellow",
+    "target_type": "Treatment",
+    "expected_answer": "trt_hlb_eradicate",
+    "gold_path": [
+      "sym_mottle_yellow",
+      "dis_hlb",
+      "trt_hlb_eradicate"
+    ],
+    "query_relations": [
+      "related_variant",
+      "recommends"
+    ]
+  },
+  {
+    "id": "q21",
+    "split": "test",
+    "hop_count": 2,
+    "is_tail_query": true,
+    "is_unanswerable": false,
+    "question": "发现谷粒膨大墨绿菌球症状后，对应病害在破口前推荐喷施什么药剂？",
+    "start_entity": "sym_smut_ball",
+    "target_type": "Treatment",
+    "expected_answer": "trt_tebuconazole",
+    "gold_path": [
+      "sym_smut_ball",
+      "dis_false_smut",
+      "trt_tebuconazole"
+    ],
+    "query_relations": [
+      "related_variant",
+      "recommends"
+    ]
+  },
+  {
+    "id": "q22",
+    "split": "test",
+    "hop_count": 2,
+    "is_tail_query": true,
+    "is_unanswerable": false,
+    "question": "龙眼出现嫩梢丛枝卷叶花穗畸形症状时，应采取什么防治方案？",
+    "start_entity": "sym_witches_cluster",
+    "target_type": "Treatment",
+    "expected_answer": "trt_resistant_breed",
+    "gold_path": [
+      "sym_witches_cluster",
+      "dis_witches_broom",
+      "trt_resistant_breed"
+    ],
+    "query_relations": [
+      "related_variant",
+      "recommends"
+    ]
+  },
+  {
+    "id": "q23",
+    "split": "test",
+    "hop_count": 2,
+    "is_tail_query": false,
+    "is_unanswerable": false,
+    "question": "晴热干燥天气加重柑橘红蜘蛛发生，推荐什么生物绿色防控措施？",
+    "start_entity": "env_dry_warm",
+    "target_type": "Treatment",
+    "expected_answer": "trt_mite_predator",
+    "gold_path": [
+      "env_dry_warm",
+      "dis_citrus_mite",
+      "trt_mite_predator"
+    ],
+    "query_relations": [
+      "aggravated_by",
+      "recommends"
+    ]
+  },
+  {
+    "id": "q24",
+    "split": "test",
+    "hop_count": 2,
+    "is_tail_query": false,
+    "is_unanswerable": false,
+    "question": "设施草莓易发白粉病，推荐什么熏蒸与生防联合方案？",
+    "start_entity": "crop_strawberry",
+    "target_type": "Treatment",
+    "expected_answer": "trt_sulfur_bio",
+    "gold_path": [
+      "crop_strawberry",
+      "dis_powdery",
+      "trt_sulfur_bio"
+    ],
+    "query_relations": [
+      "susceptible_to",
+      "recommends"
+    ]
+  },
+  {
+    "id": "q25",
+    "split": "test",
+    "hop_count": 2,
+    "is_tail_query": false,
+    "is_unanswerable": false,
+    "question": "花生连作易感青枯病，推荐什么土壤改良与生物菌剂方案？",
+    "start_entity": "crop_peanut",
+    "target_type": "Treatment",
+    "expected_answer": "trt_soil_biocontrol",
+    "gold_path": [
+      "crop_peanut",
+      "dis_peanut_wilt",
+      "trt_soil_biocontrol"
+    ],
+    "query_relations": [
+      "susceptible_to",
+      "recommends"
+    ]
+  },
+  {
+    "id": "q26",
+    "split": "val",
+    "hop_count": 3,
+    "is_tail_query": false,
+    "is_unanswerable": false,
+    "question": "偏施氮肥密植郁闭诱发稻纹枯病，最终由哪类执行终端完成井冈霉素精准喷雾？",
+    "start_entity": "env_nitrogen_excess",
+    "target_type": "Deployment",
+    "expected_answer": "dep_uav_spray",
+    "gold_path": [
+      "env_nitrogen_excess",
+      "dis_sheath",
+      "trt_validamycin",
+      "dep_uav_spray"
+    ],
+    "query_relations": [
+      "aggravated_by",
+      "recommends",
+      "deployed_on"
+    ]
+  },
+  {
+    "id": "q27",
+    "split": "val",
+    "hop_count": 3,
+    "is_tail_query": false,
+    "is_unanswerable": false,
+    "question": "柑橘木虱迁飞高峰期诱发黄龙病，采用高光谱检测后最适配哪个AI识别模型？",
+    "start_entity": "env_psyllid_peak",
+    "target_type": "AIModel",
+    "expected_answer": "ai_vit_spec",
+    "gold_path": [
+      "env_psyllid_peak",
+      "dis_hlb",
+      "sen_hyperspec",
+      "ai_vit_spec"
+    ],
+    "query_relations": [
+      "aggravated_by",
+      "detected_by",
+      "processed_by"
+    ]
+  },
+  {
+    "id": "q28",
+    "split": "val",
+    "hop_count": 3,
+    "is_tail_query": false,
+    "is_unanswerable": false,
+    "question": "伏旱持续高温少雨引发重度干旱胁迫，经热红外测温后输入哪种物理约束神经网络反演旱情？",
+    "start_entity": "env_heatwave_dry",
+    "target_type": "AIModel",
+    "expected_answer": "ai_pinn_water",
+    "gold_path": [
+      "env_heatwave_dry",
+      "dis_drought",
+      "sen_thermal_ir",
+      "ai_pinn_water"
+    ],
+    "query_relations": [
+      "aggravated_by",
+      "detected_by",
+      "processed_by"
+    ]
+  },
+  {
+    "id": "q29",
+    "split": "val",
+    "hop_count": 3,
+    "is_tail_query": false,
+    "is_unanswerable": false,
+    "question": "季风气流跨境迁飞带来草地贪夜蛾，诱捕测报相机采集图像后由哪个检测模型自动计数？",
+    "start_entity": "env_monsoon_mig",
+    "target_type": "AIModel",
+    "expected_answer": "ai_yolov8",
+    "gold_path": [
+      "env_monsoon_mig",
+      "dis_faw",
+      "sen_trap_cam",
+      "ai_yolov8"
+    ],
+    "query_relations": [
+      "aggravated_by",
+      "detected_by",
+      "processed_by"
+    ]
+  },
+  {
+    "id": "q30",
+    "split": "val",
+    "hop_count": 3,
+    "is_tail_query": false,
+    "is_unanswerable": false,
+    "question": "温室低温高湿结露引发设施灰霉病，智能除湿通风策略由哪类工业控制器闭环执行？",
+    "start_entity": "env_greenhouse_cold_wet",
+    "target_type": "Deployment",
+    "expected_answer": "dep_greenhouse_plc",
+    "gold_path": [
+      "env_greenhouse_cold_wet",
+      "dis_gray_mold",
+      "trt_greenhouse_vent",
+      "dep_greenhouse_plc"
+    ],
+    "query_relations": [
+      "aggravated_by",
+      "recommends",
+      "deployed_on"
+    ]
+  },
+  {
+    "id": "q31",
+    "split": "val",
+    "hop_count": 3,
+    "is_tail_query": true,
+    "is_unanswerable": false,
+    "question": "倒春寒低温冷潮引发冷害胁迫，防霜风机与微喷联动指令通过哪个云边平台下发？",
+    "start_entity": "env_cold_snap",
+    "target_type": "Deployment",
+    "expected_answer": "dep_orchard_cloud",
+    "gold_path": [
+      "env_cold_snap",
+      "dis_cold",
+      "trt_frost_fan",
+      "dep_orchard_cloud"
+    ],
+    "query_relations": [
+      "aggravated_by",
+      "recommends",
+      "deployed_on"
+    ]
+  },
+  {
+    "id": "q32",
+    "split": "val",
+    "hop_count": 3,
+    "is_tail_query": true,
+    "is_unanswerable": false,
+    "question": "咸潮倒灌引发盐渍化胁迫，暗管排盐洗碱周期由哪种田间智能阀门硬件联动执行？",
+    "start_entity": "env_coastal_tide",
+    "target_type": "Deployment",
+    "expected_answer": "dep_aqua_valve",
+    "gold_path": [
+      "env_coastal_tide",
+      "dis_salinity",
+      "trt_salt_leach",
+      "dep_aqua_valve"
+    ],
+    "query_relations": [
+      "aggravated_by",
+      "recommends",
+      "deployed_on"
+    ]
+  },
+  {
+    "id": "q33",
+    "split": "val",
+    "hop_count": 3,
+    "is_tail_query": false,
+    "is_unanswerable": false,
+    "question": "香蕉易感枯萎病TR4，采用高光谱成像仪采集叶片数据后最适合由哪个AI模型进行早检？",
+    "start_entity": "crop_banana",
+    "target_type": "AIModel",
+    "expected_answer": "ai_vit_spec",
+    "gold_path": [
+      "crop_banana",
+      "dis_panama",
+      "sen_hyperspec",
+      "ai_vit_spec"
+    ],
+    "query_relations": [
+      "susceptible_to",
+      "detected_by",
+      "processed_by"
+    ]
+  },
+  {
+    "id": "q34",
+    "split": "val",
+    "hop_count": 3,
+    "is_tail_query": false,
+    "is_unanswerable": false,
+    "question": "水稻褐飞虱采用害虫声学振翅节点监测时，频谱信号由哪个专用神经网络模型识别？",
+    "start_entity": "crop_rice",
+    "target_type": "AIModel",
+    "expected_answer": "ai_audio_cnn",
+    "gold_path": [
+      "crop_rice",
+      "dis_bph",
+      "sen_acoustic_trap",
+      "ai_audio_cnn"
+    ],
+    "query_relations": [
+      "susceptible_to",
+      "detected_by",
+      "processed_by"
+    ]
+  },
+  {
+    "id": "q35",
+    "split": "val",
+    "hop_count": 3,
+    "is_tail_query": false,
+    "is_unanswerable": false,
+    "question": "水稻穗颈发黑折断白穗经多跳推理确认稻瘟病后，三环唑变量喷雾由哪类设备执行？",
+    "start_entity": "sym_neck_rot",
+    "target_type": "Deployment",
+    "expected_answer": "dep_uav_spray",
+    "gold_path": [
+      "sym_neck_rot",
+      "dis_blast",
+      "trt_tricyclazole",
+      "dep_uav_spray"
+    ],
+    "query_relations": [
+      "related_variant",
+      "recommends",
+      "deployed_on"
+    ]
+  },
+  {
+    "id": "q36",
+    "split": "test",
+    "hop_count": 3,
+    "is_tail_query": true,
+    "is_unanswerable": false,
+    "question": "华航丝苗易发稻曲病，破口前戊唑醇抢时飞防由哪类智能终端执行？",
+    "start_entity": "crop_huahang",
+    "target_type": "Deployment",
+    "expected_answer": "dep_uav_spray",
+    "gold_path": [
+      "crop_huahang",
+      "dis_false_smut",
+      "trt_tebuconazole",
+      "dep_uav_spray"
+    ],
+    "query_relations": [
+      "susceptible_to",
+      "recommends",
+      "deployed_on"
+    ]
+  },
+  {
+    "id": "q37",
+    "split": "test",
+    "hop_count": 3,
+    "is_tail_query": true,
+    "is_unanswerable": false,
+    "question": "德庆贡柑易感柑橘黄龙病，其木虱统防统治与砍病树派单在哪个平台闭环监管？",
+    "start_entity": "crop_gonggan",
+    "target_type": "Deployment",
+    "expected_answer": "dep_orchard_cloud",
+    "gold_path": [
+      "crop_gonggan",
+      "dis_hlb",
+      "trt_hlb_eradicate",
+      "dep_orchard_cloud"
+    ],
+    "query_relations": [
+      "susceptible_to",
+      "recommends",
+      "deployed_on"
+    ]
+  },
+  {
+    "id": "q38",
+    "split": "test",
+    "hop_count": 3,
+    "is_tail_query": true,
+    "is_unanswerable": false,
+    "question": "凤凰单丛茶易发茶饼病，高山嫩采通风农艺指南通过哪个终端推送给茶农？",
+    "start_entity": "crop_fenghuang",
+    "target_type": "Deployment",
+    "expected_answer": "dep_mobile_app",
+    "gold_path": [
+      "crop_fenghuang",
+      "dis_tea_blister",
+      "trt_tea_shade_pick",
+      "dep_mobile_app"
+    ],
+    "query_relations": [
+      "susceptible_to",
+      "recommends",
+      "deployed_on"
+    ]
+  },
+  {
+    "id": "q39",
+    "split": "test",
+    "hop_count": 3,
+    "is_tail_query": true,
+    "is_unanswerable": false,
+    "question": "梅州金柚易发柑橘溃疡病，剪除病梢与铜制剂保护方案通过哪个移动终端推送？",
+    "start_entity": "crop_pomelo",
+    "target_type": "Deployment",
+    "expected_answer": "dep_mobile_app",
+    "gold_path": [
+      "crop_pomelo",
+      "dis_canker",
+      "trt_canker_prune",
+      "dep_mobile_app"
+    ],
+    "query_relations": [
+      "susceptible_to",
+      "recommends",
+      "deployed_on"
+    ]
+  },
+  {
+    "id": "q40",
+    "split": "test",
+    "hop_count": 3,
+    "is_tail_query": true,
+    "is_unanswerable": false,
+    "question": "储良龙眼易发龙眼鬼帚病，其抗病脱毒种苗繁育依托哪个智能研究平台开展？",
+    "start_entity": "crop_longan",
+    "target_type": "Deployment",
+    "expected_answer": "dep_breeding_lab",
+    "gold_path": [
+      "crop_longan",
+      "dis_witches_broom",
+      "trt_resistant_breed",
+      "dep_breeding_lab"
+    ],
+    "query_relations": [
+      "susceptible_to",
+      "recommends",
+      "deployed_on"
+    ]
+  },
+  {
+    "id": "q41",
+    "split": "test",
+    "hop_count": 3,
+    "is_tail_query": true,
+    "is_unanswerable": false,
+    "question": "甘蔗易发黑穗病，温汤浸种消毒与无病种茎繁育在哪个专业平台标准化实施？",
+    "start_entity": "crop_sugarcane",
+    "target_type": "Deployment",
+    "expected_answer": "dep_breeding_lab",
+    "gold_path": [
+      "crop_sugarcane",
+      "dis_cane_smut",
+      "trt_hot_cane_seed",
+      "dep_breeding_lab"
+    ],
+    "query_relations": [
+      "susceptible_to",
+      "recommends",
+      "deployed_on"
+    ]
+  },
+  {
+    "id": "q42",
+    "split": "test",
+    "hop_count": 3,
+    "is_tail_query": true,
+    "is_unanswerable": false,
+    "question": "高山多雾微气候加重茶饼病，高清RGB终端采集嫩叶水泡病斑后由哪个轻量主干分类？",
+    "start_entity": "env_mountain_fog",
+    "target_type": "AIModel",
+    "expected_answer": "ai_resnet12",
+    "gold_path": [
+      "env_mountain_fog",
+      "dis_tea_blister",
+      "sen_rgb_macro",
+      "ai_resnet12"
+    ],
+    "query_relations": [
+      "aggravated_by",
+      "detected_by",
+      "processed_by"
+    ]
+  },
+  {
+    "id": "q43",
+    "split": "test",
+    "hop_count": 3,
+    "is_tail_query": true,
+    "is_unanswerable": false,
+    "question": "倒春寒低温冷潮引发冷害胁迫，叶绿素荧光成像图由哪个小样本卷积网络评估冷害等级？",
+    "start_entity": "env_cold_snap",
+    "target_type": "AIModel",
+    "expected_answer": "ai_resnet12",
+    "gold_path": [
+      "env_cold_snap",
+      "dis_cold",
+      "sen_chlorophyll_fluo",
+      "ai_resnet12"
+    ],
+    "query_relations": [
+      "aggravated_by",
+      "detected_by",
+      "processed_by"
+    ]
+  },
+  {
+    "id": "q44",
+    "split": "test",
+    "hop_count": 3,
+    "is_tail_query": true,
+    "is_unanswerable": false,
+    "question": "大豆易发大豆锈病，孢子捕捉仪显微图像由哪个实时检测模型自动计数锈孢子？",
+    "start_entity": "crop_soybean",
+    "target_type": "AIModel",
+    "expected_answer": "ai_yolov8",
+    "gold_path": [
+      "crop_soybean",
+      "dis_soy_rust",
+      "sen_spore_trap",
+      "ai_yolov8"
+    ],
+    "query_relations": [
+      "susceptible_to",
+      "detected_by",
+      "processed_by"
+    ]
+  },
+  {
+    "id": "q45",
+    "split": "test",
+    "hop_count": 3,
+    "is_tail_query": true,
+    "is_unanswerable": false,
+    "question": "糯米糍荔枝易遭蒂蛀虫危害，性诱迷向防控调度由哪个智慧云边平台统一管理？",
+    "start_entity": "crop_nuomici",
+    "target_type": "Deployment",
+    "expected_answer": "dep_orchard_cloud",
+    "gold_path": [
+      "crop_nuomici",
+      "dis_borer",
+      "trt_pheromone_trap",
+      "dep_orchard_cloud"
+    ],
+    "query_relations": [
+      "susceptible_to",
+      "recommends",
+      "deployed_on"
+    ]
+  },
+  {
+    "id": "q46",
+    "split": "test",
+    "hop_count": 3,
+    "is_tail_query": false,
+    "is_unanswerable": false,
+    "question": "连作酸化土壤加重花生青枯病，生防木霉菌灌根与调酸肥液通过哪种阀门硬件滴灌？",
+    "start_entity": "env_acid_soil",
+    "target_type": "Deployment",
+    "expected_answer": "dep_aqua_valve",
+    "gold_path": [
+      "env_acid_soil",
+      "dis_peanut_wilt",
+      "trt_soil_biocontrol",
+      "dep_aqua_valve"
+    ],
+    "query_relations": [
+      "aggravated_by",
+      "recommends",
+      "deployed_on"
+    ]
+  },
+  {
+    "id": "q47",
+    "split": "test",
+    "hop_count": 3,
+    "is_tail_query": false,
+    "is_unanswerable": false,
+    "question": "设施草莓易发白粉病，夜间硫磺熏蒸与生防联防由哪种设施控制器定时启停？",
+    "start_entity": "crop_strawberry",
+    "target_type": "Deployment",
+    "expected_answer": "dep_greenhouse_plc",
+    "gold_path": [
+      "crop_strawberry",
+      "dis_powdery",
+      "trt_sulfur_bio",
+      "dep_greenhouse_plc"
+    ],
+    "query_relations": [
+      "susceptible_to",
+      "recommends",
+      "deployed_on"
+    ]
+  },
+  {
+    "id": "q48",
+    "split": "test",
+    "hop_count": 3,
+    "is_tail_query": false,
+    "is_unanswerable": false,
+    "question": "荔枝果皮水渍褐变覆白霜确诊霜疫霉病后，雨前吡唑醚菌酯喷施任务由哪个平台派单？",
+    "start_entity": "sym_fruit_brown",
+    "target_type": "Deployment",
+    "expected_answer": "dep_orchard_cloud",
+    "gold_path": [
+      "sym_fruit_brown",
+      "dis_downy",
+      "trt_pyraclostrobin",
+      "dep_orchard_cloud"
+    ],
+    "query_relations": [
+      "related_variant",
+      "recommends",
+      "deployed_on"
+    ]
+  },
+  {
+    "id": "q49",
+    "split": "test",
+    "hop_count": 3,
+    "is_tail_query": true,
+    "is_unanswerable": false,
+    "question": "华美甜玉米易遭草地贪夜蛾危害，夜间Bt生物农药低空喷施由哪类终端执行？",
+    "start_entity": "crop_sweetcorn",
+    "target_type": "Deployment",
+    "expected_answer": "dep_uav_spray",
+    "gold_path": [
+      "crop_sweetcorn",
+      "dis_faw",
+      "trt_bt_biopest",
+      "dep_uav_spray"
+    ],
+    "query_relations": [
+      "susceptible_to",
+      "recommends",
+      "deployed_on"
+    ]
+  },
+  {
+    "id": "q50",
+    "split": "test",
+    "hop_count": 3,
+    "is_tail_query": false,
+    "is_unanswerable": false,
+    "question": "番茄晚疫病由设施轨道双光相机采集后，推荐哪个实时目标检测模型定位病灶？",
+    "start_entity": "crop_tomato",
+    "target_type": "AIModel",
+    "expected_answer": "ai_yolov8",
+    "gold_path": [
+      "crop_tomato",
+      "dis_late_blight",
+      "sen_greenhouse_cam",
+      "ai_yolov8"
+    ],
+    "query_relations": [
+      "susceptible_to",
+      "detected_by",
+      "processed_by"
+    ]
+  },
+  {
+    "id": "q51",
+    "split": "val",
+    "hop_count": 4,
+    "is_tail_query": false,
+    "is_unanswerable": false,
+    "question": "水稻抽穗扬花期遇稻瘟病，经多光谱无人机识别并由三环唑飞防时，由哪种群智能算法优化作业航线？",
+    "start_entity": "env_heading_stage",
+    "target_type": "AIModel",
+    "expected_answer": "ai_aco_route",
+    "gold_path": [
+      "env_heading_stage",
+      "dis_blast",
+      "trt_tricyclazole",
+      "ai_aco_route"
+    ],
+    "query_relations": [
+      "aggravated_by",
+      "recommends",
+      "optimized_by"
+    ]
+  },
+  {
+    "id": "q52",
+    "split": "val",
+    "hop_count": 4,
+    "is_tail_query": false,
+    "is_unanswerable": false,
+    "question": "伏旱高温引发重度干旱胁迫，经热红外测温与PINN模型反演后，集成到哪个数字孪生决策平台？",
+    "start_entity": "env_heatwave_dry",
+    "target_type": "Deployment",
+    "expected_answer": "dep_digital_twin",
+    "gold_path": [
+      "env_heatwave_dry",
+      "dis_drought",
+      "sen_thermal_ir",
+      "ai_pinn_water",
+      "dep_digital_twin"
+    ],
+    "query_relations": [
+      "aggravated_by",
+      "detected_by",
+      "processed_by",
+      "deployed_on"
+    ]
+  },
+  {
+    "id": "q53",
+    "split": "val",
+    "hop_count": 4,
+    "is_tail_query": false,
+    "is_unanswerable": false,
+    "question": "柑橘木虱高峰扩散黄龙病，经高光谱采集与空谱ViT诊断后部署于哪个果园云边平台？",
+    "start_entity": "env_psyllid_peak",
+    "target_type": "Deployment",
+    "expected_answer": "dep_orchard_cloud",
+    "gold_path": [
+      "env_psyllid_peak",
+      "dis_hlb",
+      "sen_hyperspec",
+      "ai_vit_spec",
+      "dep_orchard_cloud"
+    ],
+    "query_relations": [
+      "aggravated_by",
+      "detected_by",
+      "processed_by",
+      "deployed_on"
+    ]
+  },
+  {
+    "id": "q54",
+    "split": "val",
+    "hop_count": 4,
+    "is_tail_query": false,
+    "is_unanswerable": false,
+    "question": "季风迁飞带来草地贪夜蛾，诱捕相机经YOLOv8实时检测后部署在哪个低功耗AI边缘计算盒？",
+    "start_entity": "env_monsoon_mig",
+    "target_type": "Deployment",
+    "expected_answer": "dep_jetson_orin",
+    "gold_path": [
+      "env_monsoon_mig",
+      "dis_faw",
+      "sen_trap_cam",
+      "ai_yolov8",
+      "dep_jetson_orin"
+    ],
+    "query_relations": [
+      "aggravated_by",
+      "detected_by",
+      "processed_by",
+      "deployed_on"
+    ]
+  },
+  {
+    "id": "q55",
+    "split": "val",
+    "hop_count": 4,
+    "is_tail_query": false,
+    "is_unanswerable": false,
+    "question": "伏旱引发干旱胁迫采用精准滴灌调控时，由哪种群智能算法整定水肥控制参数？",
+    "start_entity": "env_heatwave_dry",
+    "target_type": "AIModel",
+    "expected_answer": "ai_pso_ctrl",
+    "gold_path": [
+      "env_heatwave_dry",
+      "dis_drought",
+      "trt_precision_drip",
+      "ai_pso_ctrl"
+    ],
+    "query_relations": [
+      "aggravated_by",
+      "recommends",
+      "optimized_by"
+    ]
+  },
+  {
+    "id": "q56",
+    "split": "test",
+    "hop_count": 4,
+    "is_tail_query": true,
+    "is_unanswerable": false,
+    "question": "德庆贡柑易感黄龙病，采用高光谱与空谱ViT识别小样本罕见病株时，通过哪个模块缓解特征分布偏移？",
+    "start_entity": "crop_gonggan",
+    "target_type": "AIModel",
+    "expected_answer": "ai_fewshot_cal",
+    "gold_path": [
+      "crop_gonggan",
+      "dis_hlb",
+      "sen_hyperspec",
+      "ai_vit_spec",
+      "ai_fewshot_cal"
+    ],
+    "query_relations": [
+      "susceptible_to",
+      "detected_by",
+      "processed_by",
+      "optimized_by"
+    ]
+  },
+  {
+    "id": "q57",
+    "split": "test",
+    "hop_count": 4,
+    "is_tail_query": true,
+    "is_unanswerable": false,
+    "question": "凤凰单丛茶易发茶饼病，高清RGB采集嫩叶病斑经ResNet-12识别时，用哪个核心模块做小样本特征校准？",
+    "start_entity": "crop_fenghuang",
+    "target_type": "AIModel",
+    "expected_answer": "ai_fewshot_cal",
+    "gold_path": [
+      "crop_fenghuang",
+      "dis_tea_blister",
+      "sen_rgb_macro",
+      "ai_resnet12",
+      "ai_fewshot_cal"
+    ],
+    "query_relations": [
+      "susceptible_to",
+      "detected_by",
+      "processed_by",
+      "optimized_by"
+    ]
+  },
+  {
+    "id": "q58",
+    "split": "test",
+    "hop_count": 4,
+    "is_tail_query": true,
+    "is_unanswerable": false,
+    "question": "华航丝苗抽穗期稻曲病经高清RGB与ResNet-12分类后，可部署于哪款低功耗边缘盒实现田间实时诊断？",
+    "start_entity": "crop_huahang",
+    "target_type": "Deployment",
+    "expected_answer": "dep_jetson_orin",
+    "gold_path": [
+      "crop_huahang",
+      "dis_false_smut",
+      "sen_rgb_macro",
+      "ai_resnet12",
+      "dep_jetson_orin"
+    ],
+    "query_relations": [
+      "susceptible_to",
+      "detected_by",
+      "processed_by",
+      "deployed_on"
+    ]
+  },
+  {
+    "id": "q59",
+    "split": "test",
+    "hop_count": 4,
+    "is_tail_query": true,
+    "is_unanswerable": false,
+    "question": "梅州金柚易发柑橘溃疡病，高清RGB采图经ResNet-12分类后部署到哪个AI边缘盒？",
+    "start_entity": "crop_pomelo",
+    "target_type": "Deployment",
+    "expected_answer": "dep_jetson_orin",
+    "gold_path": [
+      "crop_pomelo",
+      "dis_canker",
+      "sen_rgb_macro",
+      "ai_resnet12",
+      "dep_jetson_orin"
+    ],
+    "query_relations": [
+      "susceptible_to",
+      "detected_by",
+      "processed_by",
+      "deployed_on"
+    ]
+  },
+  {
+    "id": "q60",
+    "split": "test",
+    "hop_count": 4,
+    "is_tail_query": true,
+    "is_unanswerable": false,
+    "question": "水稻褐飞虱经声学振翅传感节点与梅尔频谱Audio-CNN识别后，部署在哪个低成本太阳能节点？",
+    "start_entity": "crop_rice",
+    "target_type": "Deployment",
+    "expected_answer": "dep_rpi_node",
+    "gold_path": [
+      "crop_rice",
+      "dis_bph",
+      "sen_acoustic_trap",
+      "ai_audio_cnn",
+      "dep_rpi_node"
+    ],
+    "query_relations": [
+      "susceptible_to",
+      "detected_by",
+      "processed_by",
+      "deployed_on"
+    ]
+  },
+  {
+    "id": "q61",
+    "split": "test",
+    "hop_count": 4,
+    "is_tail_query": true,
+    "is_unanswerable": false,
+    "question": "大豆易发锈病，孢子捕捉仪经YOLOv8自动计数后部署在哪个边缘计算盒子上运行？",
+    "start_entity": "crop_soybean",
+    "target_type": "Deployment",
+    "expected_answer": "dep_jetson_orin",
+    "gold_path": [
+      "crop_soybean",
+      "dis_soy_rust",
+      "sen_spore_trap",
+      "ai_yolov8",
+      "dep_jetson_orin"
+    ],
+    "query_relations": [
+      "susceptible_to",
+      "detected_by",
+      "processed_by",
+      "deployed_on"
+    ]
+  },
+  {
+    "id": "q62",
+    "split": "test",
+    "hop_count": 4,
+    "is_tail_query": true,
+    "is_unanswerable": false,
+    "question": "咸潮返盐引发盐渍化胁迫，经土壤EC传感节点与时序注意力网络预测后部署在哪个广域网关？",
+    "start_entity": "env_coastal_tide",
+    "target_type": "Deployment",
+    "expected_answer": "dep_lora_gateway",
+    "gold_path": [
+      "env_coastal_tide",
+      "dis_salinity",
+      "sen_soil_iot",
+      "ai_lstm_ts",
+      "dep_lora_gateway"
+    ],
+    "query_relations": [
+      "aggravated_by",
+      "detected_by",
+      "processed_by",
+      "deployed_on"
+    ]
+  },
+  {
+    "id": "q63",
+    "split": "test",
+    "hop_count": 4,
+    "is_tail_query": false,
+    "is_unanswerable": false,
+    "question": "香蕉枯萎病TR4经高光谱采集与空谱ViT诊断后，可在哪个专业表型工作站支撑抗病育种筛选？",
+    "start_entity": "crop_banana",
+    "target_type": "Deployment",
+    "expected_answer": "dep_breeding_lab",
+    "gold_path": [
+      "crop_banana",
+      "dis_panama",
+      "sen_hyperspec",
+      "ai_vit_spec",
+      "dep_breeding_lab"
+    ],
+    "query_relations": [
+      "susceptible_to",
+      "detected_by",
+      "processed_by",
+      "deployed_on"
+    ]
+  },
+  {
+    "id": "q64",
+    "split": "test",
+    "hop_count": 4,
+    "is_tail_query": false,
+    "is_unanswerable": false,
+    "question": "设施番茄晚疫病经轨道双光相机与YOLOv8检测后，部署于哪款低功耗边缘计算盒？",
+    "start_entity": "crop_tomato",
+    "target_type": "Deployment",
+    "expected_answer": "dep_jetson_orin",
+    "gold_path": [
+      "crop_tomato",
+      "dis_late_blight",
+      "sen_greenhouse_cam",
+      "ai_yolov8",
+      "dep_jetson_orin"
+    ],
+    "query_relations": [
+      "susceptible_to",
+      "detected_by",
+      "processed_by",
+      "deployed_on"
+    ]
+  },
+  {
+    "id": "q65",
+    "split": "test",
+    "hop_count": 4,
+    "is_tail_query": true,
+    "is_unanswerable": false,
+    "question": "发现茶树嫩叶半透明凸起水泡斑后，经高清RGB与ResNet-12小样本分类，进一步通过哪个模块校准长尾特征？",
+    "start_entity": "sym_blister_leaf",
+    "target_type": "AIModel",
+    "expected_answer": "ai_fewshot_cal",
+    "gold_path": [
+      "sym_blister_leaf",
+      "sen_rgb_macro",
+      "ai_resnet12",
+      "ai_fewshot_cal"
+    ],
+    "query_relations": [
+      "detected_by",
+      "processed_by",
+      "optimized_by"
+    ]
+  },
+  {
+    "id": "q66",
+    "split": "val",
+    "hop_count": 2,
+    "is_tail_query": false,
+    "is_unanswerable": true,
+    "question": "柑橘黄龙病能否通过喷施三环唑精准变量飞防进行治愈？",
+    "start_entity": "dis_hlb",
+    "target_type": "Treatment",
+    "expected_answer": null,
+    "gold_path": [],
+    "query_relations": [
+      "recommends"
+    ],
+    "trap_target": "trt_tricyclazole"
+  },
+  {
+    "id": "q67",
+    "split": "val",
+    "hop_count": 2,
+    "is_tail_query": true,
+    "is_unanswerable": true,
+    "question": "龙眼鬼帚病是否推荐使用噻菌铜细菌杀菌剂喷施根治？",
+    "start_entity": "dis_witches_broom",
+    "target_type": "Treatment",
+    "expected_answer": null,
+    "gold_path": [],
+    "query_relations": [
+      "recommends"
+    ],
+    "trap_target": "trt_bactericide"
+  },
+  {
+    "id": "q68",
+    "split": "val",
+    "hop_count": 2,
+    "is_tail_query": false,
+    "is_unanswerable": true,
+    "question": "稻瘟病真菌感染能否使用Bt生物杀虫农药直接防治？",
+    "start_entity": "dis_blast",
+    "target_type": "Treatment",
+    "expected_answer": null,
+    "gold_path": [],
+    "query_relations": [
+      "recommends"
+    ],
+    "trap_target": "trt_bt_biopest"
+  },
+  {
+    "id": "q69",
+    "split": "val",
+    "hop_count": 2,
+    "is_tail_query": false,
+    "is_unanswerable": true,
+    "question": "草地贪夜蛾虫害是否应该喷施井冈霉素真菌抗生素防控？",
+    "start_entity": "dis_faw",
+    "target_type": "Treatment",
+    "expected_answer": null,
+    "gold_path": [],
+    "query_relations": [
+      "recommends"
+    ],
+    "trap_target": "trt_validamycin"
+  },
+  {
+    "id": "q70",
+    "split": "val",
+    "hop_count": 2,
+    "is_tail_query": false,
+    "is_unanswerable": true,
+    "question": "农田重度干旱胁迫能否通过喷施噻菌铜杀菌剂缓解缺水？",
+    "start_entity": "dis_drought",
+    "target_type": "Treatment",
+    "expected_answer": null,
+    "gold_path": [],
+    "query_relations": [
+      "recommends"
+    ],
+    "trap_target": "trt_bactericide"
+  },
+  {
+    "id": "q71",
+    "split": "test",
+    "hop_count": 2,
+    "is_tail_query": true,
+    "is_unanswerable": true,
+    "question": "低温冷害胁迫能否通过喷施吡蚜酮与噻虫嗪杀虫剂抗寒？",
+    "start_entity": "dis_cold",
+    "target_type": "Treatment",
+    "expected_answer": null,
+    "gold_path": [],
+    "query_relations": [
+      "recommends"
+    ],
+    "trap_target": "trt_thiamethoxam"
+  },
+  {
+    "id": "q72",
+    "split": "test",
+    "hop_count": 2,
+    "is_tail_query": false,
+    "is_unanswerable": true,
+    "question": "水稻白叶枯病细菌感染是否推荐使用三环唑真菌杀菌剂防治？",
+    "start_entity": "dis_blight",
+    "target_type": "Treatment",
+    "expected_answer": null,
+    "gold_path": [],
+    "query_relations": [
+      "recommends"
+    ],
+    "trap_target": "trt_tricyclazole"
+  },
+  {
+    "id": "q73",
+    "split": "test",
+    "hop_count": 2,
+    "is_tail_query": false,
+    "is_unanswerable": true,
+    "question": "香蕉枯萎病TR4土传维管束病害能否用设施硫磺熏蒸器治愈？",
+    "start_entity": "dis_panama",
+    "target_type": "Treatment",
+    "expected_answer": null,
+    "gold_path": [],
+    "query_relations": [
+      "recommends"
+    ],
+    "trap_target": "trt_sulfur_bio"
+  },
+  {
+    "id": "q74",
+    "split": "test",
+    "hop_count": 2,
+    "is_tail_query": false,
+    "is_unanswerable": true,
+    "question": "柑橘溃疡病细菌性病害能否使用害虫声学振翅监测节点直接识别？",
+    "start_entity": "dis_canker",
+    "target_type": "Sensor",
+    "expected_answer": null,
+    "gold_path": [],
+    "query_relations": [
+      "detected_by"
+    ],
+    "trap_target": "sen_acoustic_trap"
+  },
+  {
+    "id": "q75",
+    "split": "test",
+    "hop_count": 2,
+    "is_tail_query": true,
+    "is_unanswerable": true,
+    "question": "草地贪夜蛾玉米心叶虫害能否仅靠田间土壤温湿度EC节点直接检测？",
+    "start_entity": "dis_faw",
+    "target_type": "Sensor",
+    "expected_answer": null,
+    "gold_path": [],
+    "query_relations": [
+      "detected_by"
+    ],
+    "trap_target": "sen_soil_iot"
+  },
+  {
+    "id": "q76",
+    "split": "test",
+    "hop_count": 2,
+    "is_tail_query": true,
+    "is_unanswerable": true,
+    "question": "龙眼鬼帚病病毒侵染是否能通过土壤温湿度传感节点确诊？",
+    "start_entity": "dis_witches_broom",
+    "target_type": "Sensor",
+    "expected_answer": null,
+    "gold_path": [],
+    "query_relations": [
+      "detected_by"
+    ],
+    "trap_target": "sen_soil_iot"
+  },
+  {
+    "id": "q77",
+    "split": "test",
+    "hop_count": 2,
+    "is_tail_query": true,
+    "is_unanswerable": true,
+    "question": "露地甘蔗黑穗病能否通过温室智能除湿通风策略根除？",
+    "start_entity": "dis_cane_smut",
+    "target_type": "Treatment",
+    "expected_answer": null,
+    "gold_path": [],
+    "query_relations": [
+      "recommends"
+    ],
+    "trap_target": "trt_greenhouse_vent"
+  },
+  {
+    "id": "q78",
+    "split": "test",
+    "hop_count": 2,
+    "is_tail_query": true,
+    "is_unanswerable": true,
+    "question": "花生青枯病土传细菌病害是否推荐启用果园防霜风机防治？",
+    "start_entity": "dis_peanut_wilt",
+    "target_type": "Treatment",
+    "expected_answer": null,
+    "gold_path": [],
+    "query_relations": [
+      "recommends"
+    ],
+    "trap_target": "trt_frost_fan"
+  },
+  {
+    "id": "q79",
+    "split": "test",
+    "hop_count": 2,
+    "is_tail_query": false,
+    "is_unanswerable": true,
+    "question": "荔枝果树是否直接推荐采用暗管排盐洗碱方案解决霜疫霉病？",
+    "start_entity": "crop_litchi",
+    "target_type": "Treatment",
+    "expected_answer": null,
+    "gold_path": [],
+    "query_relations": [
+      "recommends"
+    ],
+    "trap_target": "trt_salt_leach"
+  },
+  {
+    "id": "q80",
+    "split": "test",
+    "hop_count": 2,
+    "is_tail_query": true,
+    "is_unanswerable": true,
+    "question": "大豆锈病叶背微小夏孢子堆能否直接用机载LiDAR点云单模态确诊？",
+    "start_entity": "dis_soy_rust",
+    "target_type": "Sensor",
+    "expected_answer": null,
+    "gold_path": [],
+    "query_relations": [
+      "detected_by"
+    ],
+    "trap_target": "sen_lidar_uav"
+  }
+]
